@@ -1,8 +1,10 @@
 ﻿using Core.BaseInterfaces;
-using Core.Commands.EventCommands;
+using Core.Commands;
 using Core.DTOs;
 using Core.Entities;
 using Core.Errors;
+using Core.Queries;
+using Core.Queries.AcademicUserQueries;
 using Core.Responses;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -47,6 +49,46 @@ namespace Backend.Controllers
             //    {
             //        EventName = input.EventName,
                    
+            //    };
+
+            //    var output = await _repository.AddAsync(newEvent);
+
+            //    return OkRequestResponse();
+            //}
+            //catch (ForbiddenException)
+            //{
+            //    return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "A user with the provided e-mail address already exists in the platform.", ErrorCodes.CompanyUserAlreadyExists));
+            //}
+
+        }
+
+        [Authorize]
+        [HttpGet]
+        public async Task<ActionResult<RequestResponse>> GetEvents(GetEventsDTO input)
+        {
+            try
+            {
+                var output = await _mediator.Send(new GetEventsQuery(input));
+                return Ok(output);
+            }
+            catch (NotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (ForbiddenException)
+            {
+                return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
+            }
+            return OkRequestResponse();
+
+            //try
+            //{
+
+
+            //    var newEvent = new Event
+            //    {
+            //        EventName = input.EventName,
+
             //    };
 
             //    var output = await _repository.AddAsync(newEvent);

@@ -1,0 +1,84 @@
+﻿using Core.BaseInterfaces;
+using Core.Commands;
+using Core.DTOs;
+using Core.Errors;
+using Core.Queries;
+using Core.Responses;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using System.Net;
+
+namespace Backend.Controllers
+{
+    [Route("api/[controller]/[action]")]
+    [ApiController]
+    public class VenueController : BaseController
+    {
+        private readonly IRepository _repository;
+        public VenueController(IMediator mediator, IRepository repository) : base(mediator)
+        {
+            _repository = repository;
+        }
+        [Authorize]
+        [HttpPost]
+        public async Task<ActionResult<RequestResponse>> AddVenue([FromBody] AddVenueDTO input)
+        {
+            try
+            {
+                await _mediator.Send(new AddVenueCommand(await ExtractClaims(), input));
+            }
+            catch (NotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (ForbiddenException)
+            {
+                return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
+            }
+            return OkRequestResponse();
+
+            //try
+            //{
+
+
+            //    var newVenue = new Venue
+            //    {
+            //        VenueName = input.VenueName,
+
+            //    };
+
+            //    var output = await _repository.AddAsync(newVenue);
+
+            //    return OkRequestResponse();
+            //}
+            //catch (ForbiddenException)
+            //{
+            //    return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "A user with the provided e-mail address already exists in the platform.", ErrorCodes.CompanyUserAlreadyExists));
+            //}
+
+        }
+
+        //[Authorize]
+        //[HttpGet]
+        //public async Task<ActionResult<RequestResponse>> GetVenues(GetVenuesDTO input)
+        //{
+        //    try
+        //    {
+        //        var output = await _mediator.Send(new GetVenuesQuery(input));
+        //        return Ok(output);
+        //    }
+        //    catch (NotFoundException ex)
+        //    {
+        //        return NotFound(ex.Message);
+        //    }
+        //    catch (ForbiddenException)
+        //    {
+        //        return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
+        //    }
+        //    return OkRequestResponse();
+
+        //}
+    }
+}

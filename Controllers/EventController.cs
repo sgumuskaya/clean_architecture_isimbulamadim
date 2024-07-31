@@ -62,7 +62,7 @@ namespace Backend.Controllers
 
         }
 
-        [Authorize]
+        //[Authorize]
         [HttpGet]
         public async Task<ActionResult<RequestResponse>> GetEvents(GetEventsDTO input)
         {
@@ -99,6 +99,28 @@ namespace Backend.Controllers
             //{
             //    return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "A user with the provided e-mail address already exists in the platform.", ErrorCodes.CompanyUserAlreadyExists));
             //}
+
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<RequestResponse>> GetEventTranslations(GetEventTranslationsDTO input)
+        {
+            try
+            {
+                var output = await _mediator.Send(new GetEventTranslationsQuery(input));
+                return Ok(output);
+            }
+            catch (NotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (ForbiddenException)
+            {
+                return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
+            }
+            return OkRequestResponse();
+
+            
 
         }
     }

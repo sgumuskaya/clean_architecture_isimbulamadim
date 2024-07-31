@@ -39,46 +39,52 @@ namespace Backend.Controllers
             }
             return OkRequestResponse();
 
-            //try
-            //{
-
-
-            //    var newVenue = new Venue
-            //    {
-            //        VenueName = input.VenueName,
-
-            //    };
-
-            //    var output = await _repository.AddAsync(newVenue);
-
-            //    return OkRequestResponse();
-            //}
-            //catch (ForbiddenException)
-            //{
-            //    return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "A user with the provided e-mail address already exists in the platform.", ErrorCodes.CompanyUserAlreadyExists));
-            //}
+           
 
         }
-
         //[Authorize]
-        //[HttpGet]
-        //public async Task<ActionResult<RequestResponse>> GetVenues(GetVenuesDTO input)
-        //{
-        //    try
-        //    {
-        //        var output = await _mediator.Send(new GetVenuesQuery(input));
-        //        return Ok(output);
-        //    }
-        //    catch (NotFoundException ex)
-        //    {
-        //        return NotFound(ex.Message);
-        //    }
-        //    catch (ForbiddenException)
-        //    {
-        //        return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
-        //    }
-        //    return OkRequestResponse();
+        [HttpGet]
+        public async Task<ActionResult<RequestResponse>> GetVenues(GetVenuesDTO input)
+        {
+            try
+            {
+                var output = await _mediator.Send(new GetVenuesQuery(input));
+                return Ok(output);
+            }
+            catch (NotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (ForbiddenException)
+            {
+                return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
+            }
+            return OkRequestResponse();
 
-        //}
+           
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<RequestResponse>> GetVenueTranslations(GetVenueTranslationsDTO input)
+        {
+            try
+            {
+                var output = await _mediator.Send(new GetVenueTranslationsQuery(input));
+                return Ok(output);
+            }
+            catch (NotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (ForbiddenException)
+            {
+                return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
+            }
+            return OkRequestResponse();
+
+
+
+        }
+        
     }
 }

@@ -81,24 +81,7 @@ namespace Backend.Controllers
             }
             return OkRequestResponse();
 
-            //try
-            //{
-
-
-            //    var newCategory = new Category
-            //    {
-            //        CategoryName = input.CategoryName,
-
-            //    };
-
-            //    var output = await _repository.AddAsync(newCategory);
-
-            //    return OkRequestResponse();
-            //}
-            //catch (ForbiddenException)
-            //{
-            //    return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "A user with the provided e-mail address already exists in the platform.", ErrorCodes.CompanyUserAlreadyExists));
-            //}
+           
 
         }
 

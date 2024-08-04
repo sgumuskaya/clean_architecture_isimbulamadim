@@ -1,4 +1,5 @@
-﻿using Core.BaseInterfaces;
+﻿using Core.BaseEntities;
+using Core.BaseInterfaces;
 using Core.Commands;
 using Core.DTOs;
 using Core.Entities;
@@ -102,26 +103,36 @@ namespace Backend.Controllers
 
         }
 
+        //[Authorize]
         [HttpGet]
-        public async Task<ActionResult<RequestResponse>> GetEventTranslations(GetEventTranslationsDTO input)
+        public async Task<ActionResult<PagedResponse<GetEventTranslationsDTO>>> GetEventTranslations([FromQuery] PaginationQueryParams pagination, GetEventTranslationsDTO input)
         {
-            try
-            {
-                var output = await _mediator.Send(new GetEventTranslationsQuery(input));
-                return Ok(output);
-            }
-            catch (NotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
-            catch (ForbiddenException)
-            {
-                return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
-            }
-            return OkRequestResponse();
+
+            var list = await _mediator.Send(new GetEventTranslationsQuery(input, pagination));
+            return Ok(list);
+            //return Ok(GetEventTranslationsDTO.FromObject(list));
+        }
+
+        //[HttpGet]
+        //public async Task<ActionResult<RequestResponse>> GetEventTranslations2(GetEventTranslationsDTO input)
+        //{
+        //    try
+        //    {
+        //        var output = await _mediator.Send(new GetEventTranslationsQuery(input));
+        //        return Ok(output);
+        //    }
+        //    catch (NotFoundException ex)
+        //    {
+        //        return NotFound(ex.Message);
+        //    }
+        //    catch (ForbiddenException)
+        //    {
+        //        return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
+        //    }
+        //    return OkRequestResponse();
 
             
 
-        }
+        //}
     }
 }

@@ -1,4 +1,5 @@
-﻿using Core.BaseInterfaces;
+﻿using Core.BaseEntities;
+using Core.BaseInterfaces;
 using Core.Commands;
 using Core.DTOs;
 using Core.Errors;
@@ -63,28 +64,35 @@ namespace Backend.Controllers
 
            
         }
-
         [HttpGet]
-        public async Task<ActionResult<RequestResponse>> GetVenueTranslations(GetVenueTranslationsDTO input)
+        public async Task<ActionResult<PagedResponse<GetVenueTranslationsDTO>>> GetVenueTranslations([FromQuery] PaginationQueryParams pagination, GetVenueTranslationsDTO input)
         {
-            try
-            {
-                var output = await _mediator.Send(new GetVenueTranslationsQuery(input));
-                return Ok(output);
-            }
-            catch (NotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
-            catch (ForbiddenException)
-            {
-                return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
-            }
-            return OkRequestResponse();
 
-
-
+            var list = await _mediator.Send(new GetVenueTranslationsQuery(input, pagination));
+            return Ok(list);
+            //return Ok(GetVenueTranslationsDTO.FromObject(list));
         }
+        //[HttpGet]
+        //public async Task<ActionResult<RequestResponse>> GetVenueTranslations(GetVenueTranslationsDTO input)
+        //{
+        //    try
+        //    {
+        //        var output = await _mediator.Send(new GetVenueTranslationsQuery(input));
+        //        return Ok(output);
+        //    }
+        //    catch (NotFoundException ex)
+        //    {
+        //        return NotFound(ex.Message);
+        //    }
+        //    catch (ForbiddenException)
+        //    {
+        //        return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
+        //    }
+        //    return OkRequestResponse();
+
+
+
+        //}
         
     }
 }

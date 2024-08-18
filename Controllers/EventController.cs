@@ -65,16 +65,12 @@ namespace Backend.Controllers
 
         //[Authorize]
         [HttpGet]
-        public async Task<ActionResult<RequestResponse>> GetEvents(GetEventsDTO input)
+        public async Task<ActionResult<RequestResponse>> GetEvents([FromQuery] GetEventsDTO input)
         {
             try
             {
                 var output = await _mediator.Send(new GetEventsQuery(input));
                 return Ok(output);
-            }
-            catch (NotFoundException ex)
-            {
-                return NotFound(ex.Message);
             }
             catch (ForbiddenException)
             {
@@ -113,26 +109,29 @@ namespace Backend.Controllers
             //return Ok(GetEventTranslationsDTO.FromObject(list));
         }
 
-        //[HttpGet]
-        //public async Task<ActionResult<RequestResponse>> GetEventTranslations2(GetEventTranslationsDTO input)
-        //{
-        //    try
-        //    {
-        //        var output = await _mediator.Send(new GetEventTranslationsQuery(input));
-        //        return Ok(output);
-        //    }
-        //    catch (NotFoundException ex)
-        //    {
-        //        return NotFound(ex.Message);
-        //    }
-        //    catch (ForbiddenException)
-        //    {
-        //        return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
-        //    }
-        //    return OkRequestResponse();
+        
+        [Authorize]
+        [HttpPost]
+        public async Task<ActionResult<RequestResponse>> AddEventSponsor([FromBody] AddEventSponsorDTO input)
+        {
+            try
+            {
+                await _mediator.Send(new AddEventSponsorCommand(await ExtractClaims(), input));
+            }
+            catch (ForbiddenException)
+            {
+                return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
+            }
+            return OkRequestResponse();
+        }
+        [HttpGet]
+        public async Task<ActionResult<PagedResponse<GetEventSponsorsDTO>>> GetEventSponsors([FromQuery] GetEventSponsorsDTO input)
+        {
 
-            
+            var list = await _mediator.Send(new GetEventSponsorsQuery(input));
+            return Ok(list);
+            //return Ok(GetEventSponsorTranslationsDTO.FromObject(list));
+        }
 
-        //}
     }
 }

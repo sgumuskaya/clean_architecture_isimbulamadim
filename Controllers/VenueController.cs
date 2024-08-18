@@ -2,6 +2,7 @@
 using Core.BaseInterfaces;
 using Core.Commands;
 using Core.DTOs;
+using Core.Entities;
 using Core.Errors;
 using Core.Queries;
 using Core.Responses;
@@ -45,54 +46,21 @@ namespace Backend.Controllers
         }
         //[Authorize]
         [HttpGet]
-        public async Task<ActionResult<RequestResponse>> GetVenues(GetVenuesDTO input)
+        public async Task<ActionResult<RequestResponse<List<Venue>>>> GetVenues(GetVenuesDTO input)
         {
-            try
-            {
-                var output = await _mediator.Send(new GetVenuesQuery(input));
-                return Ok(output);
-            }
-            catch (NotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
-            catch (ForbiddenException)
-            {
-                return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
-            }
-            return OkRequestResponse();
+            var output = await _mediator.Send(new GetVenuesQuery(input));
+            return Ok(output);
 
-           
         }
         [HttpGet]
-        public async Task<ActionResult<PagedResponse<GetVenueTranslationsDTO>>> GetVenueTranslations([FromQuery] PaginationQueryParams pagination, GetVenueTranslationsDTO input)
+        public async Task<ActionResult<PagedResponse<List<VenueTranslation>>>> GetVenueTranslations([FromQuery] PaginationQueryParams pagination, GetVenueTranslationsDTO input)
         {
 
             var list = await _mediator.Send(new GetVenueTranslationsQuery(input, pagination));
             return Ok(list);
             //return Ok(GetVenueTranslationsDTO.FromObject(list));
         }
-        //[HttpGet]
-        //public async Task<ActionResult<RequestResponse>> GetVenueTranslations(GetVenueTranslationsDTO input)
-        //{
-        //    try
-        //    {
-        //        var output = await _mediator.Send(new GetVenueTranslationsQuery(input));
-        //        return Ok(output);
-        //    }
-        //    catch (NotFoundException ex)
-        //    {
-        //        return NotFound(ex.Message);
-        //    }
-        //    catch (ForbiddenException)
-        //    {
-        //        return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
-        //    }
-        //    return OkRequestResponse();
 
-
-
-        //}
         
     }
 }

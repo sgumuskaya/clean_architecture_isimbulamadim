@@ -29,7 +29,7 @@ namespace Backend.Controllers
         {
             try
             {
-                await _mediator.Send(new AddArtistCommand(await ExtractClaims(), input));
+                await Mediator.Send(new AddArtistCommand(await ExtractClaims(), input));
             }
             catch (NotFoundException ex)
             {
@@ -50,7 +50,7 @@ namespace Backend.Controllers
         {
             try
             {
-                var output = await _mediator.Send(new GetArtistsQuery(input));
+                var output = await Mediator.Send(new GetArtistsQuery(input));
                 return Ok(output);
             }
             catch (NotFoundException ex)
@@ -71,7 +71,7 @@ namespace Backend.Controllers
         public async Task<ActionResult<PagedResponse<GetArtistTranslationsDTO>>> GetArtistTranslations([FromQuery] PaginationQueryParams pagination, GetArtistTranslationsDTO input)
         {
 
-            var list = await _mediator.Send(new GetArtistTranslationsQuery(input, pagination));
+            var list = await Mediator.Send(new GetArtistTranslationsQuery(input, pagination));
             return Ok(list);
             //return Ok(GetArtistTranslationsDTO.FromObject(list));
         }

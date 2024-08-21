@@ -29,7 +29,7 @@ namespace Backend.Controllers
         {
             try
             {
-                await _mediator.Send(new AddCategoryCommand(await ExtractClaims(), input));
+                await Mediator.Send(new AddCategoryCommand(await ExtractClaims(), input));
             }
             catch (NotFoundException ex)
             {
@@ -68,7 +68,7 @@ namespace Backend.Controllers
         {
             try
             {
-                var output = await _mediator.Send(new GetCategoriesQuery(input));
+                var output = await Mediator.Send(new GetCategoriesQuery(input));
                 return Ok(output);
             }
             catch (NotFoundException ex)
@@ -90,7 +90,7 @@ namespace Backend.Controllers
         {
             try
             {
-                var output = await _mediator.Send(new GetCategoryTranslationsQuery(input));
+                var output = await Mediator.Send(new GetCategoryTranslationsQuery(input));
                 return Ok(output);
             }
             catch (NotFoundException ex)

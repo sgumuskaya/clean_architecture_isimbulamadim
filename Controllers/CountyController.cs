@@ -29,7 +29,7 @@ namespace Backend.Controllers
         {
             try
             {
-                await _mediator.Send(new AddCountyCommand(await ExtractClaims(), input));
+                await Mediator.Send(new AddCountyCommand(await ExtractClaims(), input));
             }
             catch (NotFoundException ex)
             {
@@ -68,7 +68,7 @@ namespace Backend.Controllers
         {
             try
             {
-                var output = await _mediator.Send(new GetCountiesQuery(input));
+                var output = await Mediator.Send(new GetCountiesQuery(input));
                 return Ok(output);
             }
             catch (NotFoundException ex)
@@ -107,7 +107,7 @@ namespace Backend.Controllers
         {
             try
             {
-                var output = await _mediator.Send(new GetCountyTranslationsQuery(input));
+                var output = await Mediator.Send(new GetCountyTranslationsQuery(input));
                 return Ok(output);
             }
             catch (NotFoundException ex)

@@ -14,9 +14,10 @@ namespace Backend.Controllers
     [ApiController]
     public class BaseController : ControllerBase
     {
-        protected readonly IMediator _mediator;
-        private UserClaims _userClaims;
-        protected BaseController(IMediator mediator) => _mediator = mediator;
+        protected readonly IMediator Mediator;
+        private UserClaims? _userClaims;
+
+        protected BaseController(IMediator mediator) => Mediator = mediator;
 
         protected async Task<UserClaims> ExtractClaims()
         {
@@ -26,7 +27,7 @@ namespace Backend.Controllers
                 var enumerable = User.Claims.ToList();
                 var userEmail = enumerable.Where(x => x.Type == ClaimTypes.NameIdentifier).Select(x => x.Value).FirstOrDefault();
                 var role = enumerable.Where(x => x.Type == ClaimTypes.Role).Select(x => (UserRoles)Enum.Parse(typeof(UserRoles), x.Value, true)).FirstOrDefault();
-                var roles = await _mediator.Send(new GetRolesForUserQuery(userEmail));
+                var roles = await Mediator.Send(new GetRolesForUserQuery(userEmail));
                 _userClaims = new(userEmail, role, roles);
 
             }

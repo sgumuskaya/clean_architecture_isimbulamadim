@@ -30,7 +30,7 @@ namespace Backend.Controllers
         {
             try
             {
-                await _mediator.Send(new AddPostCommand(await ExtractClaims(), input));
+                await Mediator.Send(new AddPostCommand(await ExtractClaims(), input));
             }
             catch (NotFoundException ex)
             {
@@ -49,7 +49,7 @@ namespace Backend.Controllers
         [HttpGet]
         public async Task<ActionResult<RequestResponse<List<Post>>>> GetPosts([FromQuery] LanguageEnum Language)
         {
-            var output = await _mediator.Send(new GetPostsQuery(Language));
+            var output = await Mediator.Send(new GetPostsQuery(Language));
             return Ok(output);
 
         }
@@ -57,7 +57,7 @@ namespace Backend.Controllers
         //public async Task<ActionResult<PagedResponse<List<PostTranslation>>>> GetPostTranslations([FromQuery] PaginationQueryParams pagination, GetPostTranslationsDTO input)
         //{
 
-        //    var list = await _mediator.Send(new GetPostTranslationsQuery(input, pagination));
+        //    var list = await Mediator.Send(new GetPostTranslationsQuery(input, pagination));
         //    return Ok(list);
         //    //return Ok(GetPostTranslationsDTO.FromObject(list));
         //}

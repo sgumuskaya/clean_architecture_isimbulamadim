@@ -30,7 +30,7 @@ namespace Backend.Controllers
         {
             try
             {
-                await _mediator.Send(new AddEventCommand(await ExtractClaims(), input));
+                await Mediator.Send(new AddEventCommand(await ExtractClaims(), input));
             }
             catch (NotFoundException ex)
             {
@@ -69,7 +69,7 @@ namespace Backend.Controllers
         {
             try
             {
-                var output = await _mediator.Send(new GetEventsQuery(input));
+                var output = await Mediator.Send(new GetEventsQuery(input));
                 return Ok(output);
             }
             catch (ForbiddenException)
@@ -104,7 +104,7 @@ namespace Backend.Controllers
         public async Task<ActionResult<PagedResponse<GetEventTranslationsDTO>>> GetEventTranslations([FromQuery] PaginationQueryParams pagination, GetEventTranslationsDTO input)
         {
 
-            var list = await _mediator.Send(new GetEventTranslationsQuery(input, pagination));
+            var list = await Mediator.Send(new GetEventTranslationsQuery(input, pagination));
             return Ok(list);
             //return Ok(GetEventTranslationsDTO.FromObject(list));
         }
@@ -116,7 +116,7 @@ namespace Backend.Controllers
         {
             try
             {
-                await _mediator.Send(new AddEventSponsorCommand(await ExtractClaims(), input));
+                await Mediator.Send(new AddEventSponsorCommand(await ExtractClaims(), input));
             }
             catch (ForbiddenException)
             {
@@ -128,7 +128,7 @@ namespace Backend.Controllers
         public async Task<ActionResult<PagedResponse<GetEventSponsorsDTO>>> GetEventSponsors([FromQuery] GetEventSponsorsDTO input)
         {
 
-            var list = await _mediator.Send(new GetEventSponsorsQuery(input));
+            var list = await Mediator.Send(new GetEventSponsorsQuery(input));
             return Ok(list);
             //return Ok(GetEventSponsorTranslationsDTO.FromObject(list));
         }

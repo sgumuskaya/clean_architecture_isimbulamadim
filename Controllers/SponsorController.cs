@@ -29,7 +29,7 @@ namespace Backend.Controllers
         {
             try
             {
-                await _mediator.Send(new AddSponsorCommand(await ExtractClaims(), input));
+                await Mediator.Send(new AddSponsorCommand(await ExtractClaims(), input));
             }
             catch (NotFoundException ex)
             {
@@ -48,7 +48,7 @@ namespace Backend.Controllers
         [HttpGet]
         public async Task<ActionResult<RequestResponse<List<Sponsor>>>> GetSponsors(GetSponsorsDTO input)
         {
-            var output = await _mediator.Send(new GetSponsorsQuery(input));
+            var output = await Mediator.Send(new GetSponsorsQuery(input));
             return Ok(output);
 
         }
@@ -56,7 +56,7 @@ namespace Backend.Controllers
         public async Task<ActionResult<PagedResponse<List<SponsorTranslation>>>> GetSponsorTranslations([FromQuery] PaginationQueryParams pagination, GetSponsorTranslationsDTO input)
         {
 
-            var list = await _mediator.Send(new GetSponsorTranslationsQuery(input, pagination));
+            var list = await Mediator.Send(new GetSponsorTranslationsQuery(input, pagination));
             return Ok(list);
             //return Ok(GetSponsorTranslationsDTO.FromObject(list));
         }

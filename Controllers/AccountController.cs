@@ -29,13 +29,13 @@ public class AccountController : BaseController
     {
         try
         {
-            var result = await _mediator.Send(new GetAccountByEmailAndPasswordQuery(
+            var result = await Mediator.Send(new GetAccountByEmailAndPasswordQuery(
                 credentials.Email, PasswordUtils.HashPassword(credentials.Password)
             ));
 
-            var token = await _mediator.Send(new ComputeValidationTokenCommand(result.Email, DateTime.UtcNow, TimeSpan.FromMinutes(30)));
-            var refreshToken = await _mediator.Send(new ComputeRefreshTokenCommand(result.Email, DateTime.UtcNow, TimeSpan.FromHours(1)));
-            await _mediator.Send(new SaveRefreshTokenCommand(new AddRefreshTokenDTO()
+            var token = await Mediator.Send(new ComputeValidationTokenCommand(result.Email, DateTime.UtcNow, TimeSpan.FromMinutes(30)));
+            var refreshToken = await Mediator.Send(new ComputeRefreshTokenCommand(result.Email, DateTime.UtcNow, TimeSpan.FromHours(1)));
+            await Mediator.Send(new SaveRefreshTokenCommand(new AddRefreshTokenDTO()
             {
                 Email = result.Email,
                 Token = refreshToken,
@@ -60,7 +60,7 @@ public class AccountController : BaseController
     {
         try
         {
-            var existingUser = await _mediator.Send(new TryGetAccountByEmailQuery(user.Email));
+            var existingUser = await Mediator.Send(new TryGetAccountByEmailQuery(user.Email));
 
             if (existingUser != null)
             {

@@ -29,7 +29,7 @@ namespace Backend.Controllers
         {
             try
             {
-                await _mediator.Send(new AddVenueCommand(await ExtractClaims(), input));
+                await Mediator.Send(new AddVenueCommand(await ExtractClaims(), input));
             }
             catch (NotFoundException ex)
             {
@@ -48,7 +48,7 @@ namespace Backend.Controllers
         [HttpGet]
         public async Task<ActionResult<RequestResponse<List<Venue>>>> GetVenues(GetVenuesDTO input)
         {
-            var output = await _mediator.Send(new GetVenuesQuery(input));
+            var output = await Mediator.Send(new GetVenuesQuery(input));
             return Ok(output);
 
         }
@@ -56,7 +56,7 @@ namespace Backend.Controllers
         public async Task<ActionResult<PagedResponse<List<VenueTranslation>>>> GetVenueTranslations([FromQuery] PaginationQueryParams pagination, GetVenueTranslationsDTO input)
         {
 
-            var list = await _mediator.Send(new GetVenueTranslationsQuery(input, pagination));
+            var list = await Mediator.Send(new GetVenueTranslationsQuery(input, pagination));
             return Ok(list);
             //return Ok(GetVenueTranslationsDTO.FromObject(list));
         }

@@ -43,7 +43,17 @@ public class AccountController : BaseController
             }));
 
             // TODO: validity: token - 30m, refresh token - 1h
-            return FromServiceResponse(ServiceResponse<LoginResponseDTO>.ForSuccess(new LoginResponseDTO() { Token = token, RefreshToken = refreshToken, RequirePasswordChange = result.RequirePasswordChange }));
+
+            var response = FromServiceResponse(ServiceResponse<LoginResponseDTO>.ForSuccess(new LoginResponseDTO()
+            {
+                Token = token,
+                RefreshToken = refreshToken,
+                RequirePasswordChange = result.RequirePasswordChange,
+                User = UserDTO.FromObject(result)
+            }));
+
+            //return FromServiceResponse(ServiceResponse<LoginResponseDTO>.ForSuccess(new LoginResponseDTO() { Token = token, RefreshToken = refreshToken, RequirePasswordChange = result.RequirePasswordChange }));
+            return response;
         }
         catch (NotFoundException ex)
         {

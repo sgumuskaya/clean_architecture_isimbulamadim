@@ -1,0 +1,99 @@
+﻿using Core.BaseEntities;
+using Core.BaseInterfaces;
+using Core.Commands;
+using Core.DTOs;
+using Core.Errors;
+using Core.Queries;
+using Core.QueryParams;
+using Core.Responses;
+using Core.ServiceInterfaces;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using System.Net;
+
+namespace Backend.Controllers
+{
+    [Route("api/[controller]/[action]")]
+    [ApiController]
+    public class BookController : BaseController
+    {
+        //private readonly IRepository _repository;
+        private readonly IBookService _iBookService;
+        public BookController(IMediator mediator, IBookService iBookService) : base(mediator)
+        {
+            _iBookService = iBookService;
+        }
+        //public BookController(IMediator mediator, IRepository repository) : base(mediator)
+        //{
+        //    _repository = repository;
+        //}
+        [Authorize]
+        [HttpPost]
+        public async Task<ActionResult<RequestResponse>> AddBook([FromBody] AddBookDTO input)
+        {
+            try
+            {
+                await Mediator.Send(new AddBookCommand(await ExtractClaims(), input));
+            }
+            catch (NotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (ForbiddenException)
+            {
+                return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
+            }
+            return OkRequestResponse();
+        }
+        [Authorize]
+        [HttpPost]
+        public async Task<ActionResult<RequestResponse>> UpdateBook([FromBody] UpdateBookDTO input)
+        {
+            try
+            {
+                await Mediator.Send(new UpdateBookCommand(await ExtractClaims(), input));
+            }
+            catch (NotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (ForbiddenException)
+            {
+                return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
+            }
+            return OkRequestResponse();
+        }
+        [Authorize]
+        [HttpPost]
+        public async Task<ActionResult<RequestResponse>> AddBookPage([FromBody] AddBookPageDTO input)
+        {
+            try
+            {
+                await Mediator.Send(new AddBookPageCommand(await ExtractClaims(), input));
+            }
+            catch (NotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (ForbiddenException)
+            {
+                return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
+            }
+            return OkRequestResponse();
+        }
+        [HttpGet]
+        public async Task<ActionResult<RequestResponse<PagedResponse<BookDTO>>>> GetBooks([FromQuery] BookQueryParams queryparams)
+        {
+            var serviceResponse = await _iBookService.GetAllBooksAsync(queryparams);
+            return FromServiceResponse(serviceResponse);
+        }
+        [HttpGet("{id:guid}")]
+        public async Task<ActionResult<RequestResponse<BookDetailDTO>>> GetById(Guid id)
+        {
+            var serviceResponse = await _iBookService.GetByIdAsync(id);
+            return FromServiceResponse(serviceResponse);
+        }
+    }
+}

@@ -13,6 +13,9 @@ using Core.BaseInterfaces;
 using Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Infrastructure.Options;
+using Core.ServiceInterfaces;
+using Infrastructure.Services.SchoolServices;
+using Infrastructure.Services.BookServices;
 
 namespace Backend;
 
@@ -37,7 +40,7 @@ public class Startup
             options.AddPolicy(AllowLocalOrigin,
             builder =>
             {
-                builder.WithOrigins("http://localhost:3000")
+                builder.WithOrigins("http://localhost:44346", "https://localhost:44346")
                         .AllowAnyHeader()
                         .AllowAnyMethod();
             });
@@ -50,7 +53,7 @@ public class Startup
             options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
         });
 
-        var connectionString = Configuration.GetConnectionString("PostgreSQLConnection");
+        var connectionString = Configuration.GetConnectionString("PostgreSQLConnectionKidory");
 
         //services.Configure<MailingServiceConfiguration>(Configuration.GetSection(nameof(MailingServiceConfiguration)));
         //services.Configure<FileStorageConfiguration>(Configuration.GetSection(nameof(FileStorageConfiguration)));
@@ -63,6 +66,8 @@ public class Startup
         //services.AddSingleton<IConverter>(new SynchronizedConverter(new PdfTools()));
         //services.AddScoped<IDocxGenerator, DocxGenerator>();
 
+        services.AddScoped<ISchoolService, SchoolService>();
+        services.AddScoped<IBookService, BookService>();
         var securityScheme = new OpenApiSecurityScheme
         {
             BearerFormat = "JWT",

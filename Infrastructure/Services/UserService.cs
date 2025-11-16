@@ -85,6 +85,8 @@ namespace Infrastructure.Services
         public async Task<ServiceResponse<UserDTO>> UpdateUserDetail(UpdateUserDTO input, UserClaims? user = null)
         {
             var User = await _repository.GetByIdAsync(new GetAccountByEmailSpec(user.Email));
+           
+
             if (User == null)
             {
                 return ServiceResponse<UserDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
@@ -98,9 +100,14 @@ namespace Infrastructure.Services
             var userDTO = UserDTO.FromObject(User);
             return ServiceResponse<UserDTO>.ForSuccess(userDTO);
         }
-        public async Task<ServiceResponse> SendEmailVerifyCode(UserClaims? user = null)
+        public async Task<ServiceResponse> SendEmailVerifyCode(string emailVerifyCodeInput, UserClaims? user = null)
         {
             var User = await _repository.GetByIdAsync(new GetAccountByEmailSpec(user.Email));
+            if (User == null)
+            {
+                User = await _repository.GetByIdAsync(new GetUserByEmailVerifyCodeSpec(emailVerifyCodeInput));
+            }
+
             if (User == null)
             {
                 return ServiceResponse<UserDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
@@ -109,6 +116,7 @@ namespace Infrastructure.Services
             Methods methods = new Methods();
             User.emailVerifyCode = methods.sha256(DateTime.Now.ToString()+"-"+ User.Id);
             User.emailVerifySendDate = DateTime.UtcNow;
+            User.isEmailVerified = false;
            
             await _repository.UpdateAsync(User);
 
@@ -134,6 +142,26 @@ namespace Infrastructure.Services
             //*** Send email
             //Send Email
 
+            var userDTO = UserDTO.FromObject(User);
+            return ServiceResponse<UserDTO>.ForSuccess(userDTO);
+        }
+        public async Task<ServiceResponse> VerifyEmailVerifyCode(string emailVerifyCodeInput, UserClaims? user = null)
+        {
+            var User = await _repository.GetByIdAsync(new GetUserByEmailVerifyCodeSpec(emailVerifyCodeInput));
+            
+
+            if (User == null)
+            {
+                return ServiceResponse<UserDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
+                    $"User not found!"));
+            }
+            Methods methods = new Methods();
+            User.isEmailVerified = true;
+            User.emailVerifiedDate = DateTime.UtcNow;
+
+            await _repository.UpdateAsync(User);
+
+            
             var userDTO = UserDTO.FromObject(User);
             return ServiceResponse<UserDTO>.ForSuccess(userDTO);
         }

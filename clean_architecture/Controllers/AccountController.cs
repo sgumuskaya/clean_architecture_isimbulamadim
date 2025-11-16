@@ -178,6 +178,11 @@ public class AccountController : BaseController
             }));
             //Login
 
+      
+            UserClaims userClaims = new UserClaims(user.Email,UserRoles.User, new List<Role> { user.Role });
+
+            var serviceResponse = await _iUserService.SendEmailVerifyCode(null, userClaims);
+
             return response;
         }
         catch (ForbiddenException)
@@ -198,12 +203,7 @@ public class AccountController : BaseController
         var serviceResponse = await _iUserService.GetByIdAsync(id);
         return FromServiceResponse(serviceResponse);
     }
-    [HttpGet]
-    public async Task<ActionResult<RequestResponse<UserDTO>>> GetUserByEmailVerifyCode([FromQuery] string emailVerifyCode)
-    {
-        var serviceResponse = await _iUserService.GetUserByEmailVerifyCodeAsync(emailVerifyCode);
-        return FromServiceResponse(serviceResponse);
-    }
+    
     [Authorize]
     [HttpGet]
     public async Task<ActionResult<RequestResponse<UserDTO>>> GetMyUserDetail()
@@ -223,13 +223,32 @@ public class AccountController : BaseController
         var serviceResponse = await _iUserService.UpdateUserDetail(input, userClaims);
         return OkRequestResponse();
     }
+    [HttpGet]
+    public async Task<ActionResult<RequestResponse<UserDTO>>> GetUserByEmailVerifyCode([FromQuery] string emailVerifyCode)
+    {
+        var serviceResponse = await _iUserService.GetUserByEmailVerifyCodeAsync(emailVerifyCode);
+        return FromServiceResponse(serviceResponse);
+    }
     [Authorize]
     [HttpPost]
     public async Task<ActionResult<RequestResponse>> SendEmailVerifyCode()
     {
         var userClaims = await ExtractClaims();
-
-        var serviceResponse = await _iUserService.SendEmailVerifyCode(userClaims);
+        var serviceResponse = await _iUserService.SendEmailVerifyCode(null, userClaims);
+        return OkRequestResponse();
+    }
+    [HttpPost]
+    public async Task<ActionResult<RequestResponse>> SendEmailVerifyCodeByVerifyCode(string emailVerifyCode)
+    {
+        var userClaims = await ExtractClaims();
+        var serviceResponse = await _iUserService.SendEmailVerifyCode(emailVerifyCode, userClaims);
+        return OkRequestResponse();
+    }
+    [HttpPost]
+    public async Task<ActionResult<RequestResponse>> VerifyEmailVerifyCode(string emailVerifyCode)
+    {
+        var userClaims = await ExtractClaims();
+        var serviceResponse = await _iUserService.VerifyEmailVerifyCode(emailVerifyCode, userClaims);
         return OkRequestResponse();
     }
 }

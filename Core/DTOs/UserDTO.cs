@@ -27,7 +27,9 @@ public class UserDTO : ObjectConverter<UserDTO, User>
     public bool EmailUpdatePermission { get; set; } = false;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public string emailVerifyCode { get; set; }
-
+    public DateTime? emailVerifySendDate { get; set; }
+    public DateTime? emailVerifiedDate { get; set; }
+    public bool isEmailVerified { get; set; }
     public override UserDTO CopyFields(User obj)
     {
         UserId = obj.Id;
@@ -41,6 +43,9 @@ public class UserDTO : ObjectConverter<UserDTO, User>
         EmailUpdatePermission = obj.EmailUpdatePermission;
         CreatedAt = obj.CreatedAt;
         emailVerifyCode=obj.emailVerifyCode;
+        emailVerifySendDate = obj.emailVerifySendDate;
+        emailVerifiedDate = obj.emailVerifiedDate;
+        isEmailVerified = obj.isEmailVerified;
         return this;
     }
 }

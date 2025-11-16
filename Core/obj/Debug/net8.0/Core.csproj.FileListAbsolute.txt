@@ -34,3 +34,4 @@ D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\Core.d
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\refint\Core.dll
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\Core.pdb
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\ref\Core.dll
+D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\Core.sourcelink.json

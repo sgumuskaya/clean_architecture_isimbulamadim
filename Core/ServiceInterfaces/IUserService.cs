@@ -16,6 +16,7 @@ public interface IUserService
     Task<ServiceResponse<UserDTO>> GetUserByEmailVerifyCodeAsync(string EmailVerifyCode, UserClaims? user = null);
     Task<ServiceResponse<UserDTO>> GetMyUserDetailAsync(Core.Entities.User user);
     Task<ServiceResponse<UserDTO>> UpdateUserDetail(UpdateUserDTO input, UserClaims? user = null);
-    Task<ServiceResponse> SendEmailVerifyCode(UserClaims? user = null);
+    Task<ServiceResponse> SendEmailVerifyCode(string emailVerifyCodeInput, UserClaims? user = null);
+    Task<ServiceResponse> VerifyEmailVerifyCode(string emailVerifyCodeInput, UserClaims? user = null);
 }
 

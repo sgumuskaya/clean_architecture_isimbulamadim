@@ -89,11 +89,26 @@ namespace Backend.Controllers
             var serviceResponse = await _iBookService.GetAllBooksAsync(queryparams);
             return FromServiceResponse(serviceResponse);
         }
+        [HttpGet]
+        public async Task<ActionResult<RequestResponse<PagedResponse<CountyDTO>>>> GetAllCounties([FromQuery] CountyQueryParams queryparams)
+        {
+            var serviceResponse = await _iBookService.GetAllCountiesAsync(queryparams);
+            return FromServiceResponse(serviceResponse);
+        }
         [HttpGet("{id:guid}")]
         public async Task<ActionResult<RequestResponse<BookDetailDTO>>> GetById(Guid id)
         {
             var serviceResponse = await _iBookService.GetByIdAsync(id);
             return FromServiceResponse(serviceResponse);
+        }
+
+        [HttpPost]
+        public async Task<IDictionary<string, ServiceResponse>> SeedCountiesAsync()
+        {
+            var responses = new Dictionary<String, ServiceResponse>();
+
+            var response = await _iBookService.SeedCountiesAsync();
+            return responses;
         }
     }
 }

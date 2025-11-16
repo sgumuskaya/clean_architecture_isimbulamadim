@@ -1,10 +1,12 @@
-﻿using Core.BaseInterfaces;
+﻿using Core.BaseEntities;
+using Core.BaseInterfaces;
 using Core.Commands;
 using Core.DTOs;
 using Core.Entities;
 using Core.Errors;
 using Core.Queries;
 using Core.Queries.AcademicUserQueries;
+using Core.QueryParams;
 using Core.Responses;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -103,7 +105,7 @@ namespace Backend.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<RequestResponse>> GetCountyTranslations(GetCountyTranslationsDTO input)
+        public async Task<ActionResult<RequestResponse>> GetCountyTranslationsOld([FromQuery] GetCountyTranslationsDTO input)
         {
             try
             {
@@ -123,5 +125,6 @@ namespace Backend.Controllers
 
 
         }
+       
     }
 }

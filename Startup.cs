@@ -68,6 +68,7 @@ public class Startup
 
         services.AddScoped<ISchoolService, SchoolService>();
         services.AddScoped<IBookService, BookService>();
+        services.AddScoped<IUserService, UserService>();
         var securityScheme = new OpenApiSecurityScheme
         {
             BearerFormat = "JWT",

@@ -1,0 +1,42 @@
+﻿using Core.Errors;
+
+namespace Core.Responses;
+
+public class ServiceResponse
+{
+    public ErrorMessage Error { get; set; }
+    public bool IsOk => Error == null;
+
+    public static ServiceResponse FromError(ErrorMessage error) => new() { Error = error };
+    public static ServiceResponse ForSuccess() => new();
+
+    protected ServiceResponse() { }
+}
+
+public class ServiceResponse<T> : ServiceResponse where T : class
+{
+    public T Data { get; set; }
+
+    public new static ServiceResponse<T> FromError(ErrorMessage error) => new() { Error = error };
+    public static ServiceResponse<T> ForSuccess(T data) => new() { Data = data };
+
+    private ServiceResponse() { }
+}
+
+public static class ServiceResponseExtension
+{
+    public static ServiceResponse<TOut> Map<TIn, TOut>(this ServiceResponse<TIn> response, Func<TIn, TOut> selector) where TIn : class where TOut : class =>
+        response.Data != null ? ServiceResponse<TOut>.ForSuccess(selector(response.Data)) : ServiceResponse<TOut>.FromError(response.Error);
+
+    public static ServiceResponse<TOut> FlatMap<TIn, TOut>(this ServiceResponse<TIn> response, Func<TIn, ServiceResponse<TOut>> selector) where TIn : class where TOut : class =>
+        response.Data != null ? selector(response.Data) : ServiceResponse<TOut>.FromError(response.Error);
+
+    public static ServiceResponse<TOut> FlatMap<TOut>(this ServiceResponse response, Func<ServiceResponse<TOut>> selector) where TOut : class =>
+        response.Error == null ? selector() : ServiceResponse<TOut>.FromError(response.Error);
+
+    public static ServiceResponse<TIn> Flatten<TIn>(this ServiceResponse<ServiceResponse<TIn>> response) where TIn : class =>
+        response.Data ?? ServiceResponse<TIn>.FromError(response.Error);
+
+    public static ServiceResponse Flatten(this ServiceResponse<ServiceResponse> response) =>
+        response.Data ?? ServiceResponse.FromError(response.Error);
+}

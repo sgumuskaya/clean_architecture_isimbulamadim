@@ -10,4 +10,5 @@ using System.Threading.Tasks;
 
 namespace Core.Commands;
 public record AddPostCommand(UserClaims User, AddPostDTO input) : IRequest<Post>;
+public record UpdatePostCommand(UserClaims User, UpdatePostDTO input) : IRequest<Post>;
 

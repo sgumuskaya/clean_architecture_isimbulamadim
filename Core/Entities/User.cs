@@ -17,6 +17,11 @@ public class User : BaseEntity, IAggregateRoot
     public DateTime? emailVerifySendDate { get; set; }
     public DateTime? emailVerifiedDate { get; set; }
 
+    public string forgotPasswordEmailVerifyCode { get; set; }
+    public DateTime? forgotPasswordEmailSendDate { get; set; }
+    public DateTime? forgotPasswordChangeDate { get; set; }
+    public DateTime? passwordChangeDate { get; set; }
+
     public bool IsExternal { get; set; }
 
     public bool SendNotifications { get; set; } = true;

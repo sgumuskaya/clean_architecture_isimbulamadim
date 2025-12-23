@@ -153,6 +153,10 @@
               "target": "Package",
               "version": "[0.101.0, )"
             },
+            "ExcelLibrary": {
+              "target": "Package",
+              "version": "[1.2011.7.31, )"
+            },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
               "version": "[8.0.7, )"

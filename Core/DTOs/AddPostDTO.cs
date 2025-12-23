@@ -17,5 +17,6 @@ namespace Core.DTOs
         public string PostContent { get; set; }
         public string Url { get; set; }
         public int Ordering { get; set; }
+        public string Image {  get; set; }
     }
 }

@@ -6,7 +6,9 @@ using Core.Entities;
 using Core.Enums;
 using Core.Errors;
 using Core.Queries;
+using Core.QueryParams;
 using Core.Responses;
+using Core.ServiceInterfaces;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -20,47 +22,52 @@ namespace Backend.Controllers
     public class PostController : BaseController
     {
         private readonly IRepository _repository;
-        public PostController(IMediator mediator, IRepository repository) : base(mediator)
+        private readonly IPostService _iPostService;
+        private readonly IConfiguration _configuration;
+        public PostController(IMediator mediator, IRepository repository, IPostService iPostService, IConfiguration configuration) : base(mediator)
         {
             _repository = repository;
+            _iPostService = iPostService;
+            _configuration = configuration;
         }
         [Authorize]
         [HttpPost]
-        public async Task<ActionResult<RequestResponse>> AddPost([FromBody] AddPostDTO input)
+        public async Task<ServiceResponse> AddPost(AddPostDTO input)
         {
-            try
-            {
-                await Mediator.Send(new AddPostCommand(await ExtractClaims(), input));
-            }
-            catch (NotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
-            catch (ForbiddenException)
-            {
-                return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
-            }
-            return OkRequestResponse();
+            var response = await _iPostService.AddPost(input, await ExtractClaims());
 
-
-
+            return response;
         }
-        //[Authorize]
+        [Authorize]
+        [HttpPost]
+        public async Task<ServiceResponse> UpdatePost(UpdatePostDTO input)
+        {
+            var response = await _iPostService.UpdatePost(input, await ExtractClaims());
+
+            return response;
+        }
+
         [HttpGet]
-        public async Task<ActionResult<RequestResponse<List<Post>>>> GetPosts([FromQuery] LanguageEnum Language)
+        public async Task<ActionResult<RequestResponse<PagedResponse<PostDTO>>>> GetPosts([FromQuery] PostQueryParams queryparams)
         {
-            var output = await Mediator.Send(new GetPostsQuery(Language));
-            return Ok(output);
-
+            var serviceResponse = await _iPostService.GetAllAsync(queryparams);
+            return FromServiceResponse(serviceResponse);
         }
-        //[HttpGet]
-        //public async Task<ActionResult<PagedResponse<List<PostTranslation>>>> GetPostTranslations([FromQuery] PaginationQueryParams pagination, GetPostTranslationsDTO input)
-        //{
+        [HttpGet]
+        public async Task<ActionResult<RequestResponse<PostDTO>>> GetDetail([FromQuery] Guid? id, [FromQuery] string? url, string? postType, LanguageEnum? language)
+        {
+            var serviceResponse = await _iPostService.GetDetailAsync(id, url, postType,language);
+            return FromServiceResponse(serviceResponse);
+        }
+        [HttpPost]
+        public async Task<IDictionary<string, ServiceResponse>> UpdateHits(UpdatePostHitsDTO input)
+        {
+            var responses = new Dictionary<String, ServiceResponse>();
 
-        //    var list = await Mediator.Send(new GetPostTranslationsQuery(input, pagination));
-        //    return Ok(list);
-        //    //return Ok(GetPostTranslationsDTO.FromObject(list));
-        //}
+            var response = await _iPostService.UpdateHits(input);
+         
+            return responses;
+        }
 
 
     }

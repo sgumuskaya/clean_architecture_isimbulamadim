@@ -16,6 +16,8 @@ using Infrastructure.Options;
 using Core.ServiceInterfaces;
 using Infrastructure.Services.SchoolServices;
 using Infrastructure.Services.BookServices;
+using Infrastructure.Services.PostServices;
+using Infrastructure.Services.IContactServices;
 
 namespace Backend;
 
@@ -69,6 +71,8 @@ public class Startup
         services.AddScoped<ISchoolService, SchoolService>();
         services.AddScoped<IBookService, BookService>();
         services.AddScoped<IUserService, UserService>();
+        services.AddScoped<IPostService, PostService>();
+        services.AddScoped<IContactService, ContactService>();
         var securityScheme = new OpenApiSecurityScheme
         {
             BearerFormat = "JWT",

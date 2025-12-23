@@ -43,10 +43,10 @@ D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Infrastructure\obj\Debug\net
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Infrastructure\obj\Debug\net8.0\Infrastructure.AssemblyInfoInputs.cache
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Infrastructure\obj\Debug\net8.0\Infrastructure.AssemblyInfo.cs
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Infrastructure\obj\Debug\net8.0\Infrastructure.csproj.CoreCompileInputs.cache
+D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Infrastructure\obj\Debug\net8.0\Infrastructure.sourcelink.json
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Infrastructure\obj\Debug\net8.0\Infrastr.15EFFBFE.Up2Date
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Infrastructure\obj\Debug\net8.0\Infrastructure.dll
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Infrastructure\obj\Debug\net8.0\refint\Infrastructure.dll
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Infrastructure\obj\Debug\net8.0\Infrastructure.pdb
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Infrastructure\obj\Debug\net8.0\Infrastructure.genruntimeconfig.cache
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Infrastructure\obj\Debug\net8.0\ref\Infrastructure.dll
-D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Infrastructure\obj\Debug\net8.0\Infrastructure.sourcelink.json

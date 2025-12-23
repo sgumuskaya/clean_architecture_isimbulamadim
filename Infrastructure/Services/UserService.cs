@@ -20,6 +20,7 @@ using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Runtime.Intrinsics.Arm;
 using System.Text;
 using System.Threading.Tasks;
@@ -162,6 +163,96 @@ namespace Infrastructure.Services
             await _repository.UpdateAsync(User);
 
             
+            var userDTO = UserDTO.FromObject(User);
+            return ServiceResponse<UserDTO>.ForSuccess(userDTO);
+        }
+        public async Task<ServiceResponse> SendForgotPasswordEmailLink(string emailVerifyCodeInput, string? emailInput, UserClaims? user = null)
+        {
+            var User = await _repository.GetByIdAsync(new GetAccountByEmailSpec(emailInput));
+            
+
+            if (User == null)
+            {
+                return ServiceResponse<UserDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
+                    $"User not found!"));
+            }
+            Methods methods = new Methods();
+            User.forgotPasswordEmailVerifyCode = methods.sha256(DateTime.Now.ToString() + "-" + User.Id);
+            User.forgotPasswordEmailSendDate = DateTime.UtcNow;
+
+
+            await _repository.UpdateAsync(User);
+
+            //Send Email
+            //*** Send email
+            string mailSubject = "";
+            switch (User.Language)
+            {
+                case LanguageEnum.EN:
+                    mailSubject = "Kidory — Password reset";
+                    break;
+                case LanguageEnum.TR:
+                    mailSubject = "Kidory — Şifre yenileme";
+                    break;
+            }
+
+            var webSiteUrl = _configuration.GetValue<string>("web_site_url");
+
+            string mailTo = User.Email;
+            string urlTmp = webSiteUrl + "/Content/EmailTemplateNewForgotPasswordEmailVerificationCode?verify-code=" + User.forgotPasswordEmailVerifyCode;
+            string mailBody = Methods.getHtmlFromUrlStatic(urlTmp);
+            Methods.sendMail(mailTo, mailSubject, mailBody, "", "", _configuration);
+            //*** Send email
+            //Send Email
+
+            var userDTO = UserDTO.FromObject(User);
+            return ServiceResponse<UserDTO>.ForSuccess(userDTO);
+        }
+        public async Task<ServiceResponse<UserDTO>> GetUserByForgotPasswordEmailVerifyCodeAsync(string EmailVerifyCode, UserClaims? user = null)
+        {
+            var User = await _repository.GetByIdAsync(new GetUserByForgotPasswordEmailVerifyCodeSpec(EmailVerifyCode));
+            if (User == null)
+            {
+                return ServiceResponse<UserDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
+                    $"User with verify code {EmailVerifyCode} does not exist!"));
+            }
+
+            var userDTO = UserDTO.FromObject(User);
+
+
+            return ServiceResponse<UserDTO>.ForSuccess(userDTO);
+        }
+        public async Task<ServiceResponse> ChangePasswordByForgotPasswordLink(ChangePasswordByForgotPasswordDTO input, UserClaims? user = null)
+        {
+            var User = await _repository.GetByIdAsync(new GetUserByForgotPasswordEmailVerifyCodeSpec(input.forgotPasswordEmailVerifyCode));
+
+
+            if (User == null)
+            {
+                return ServiceResponse<UserDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
+                    $"User not found!"));
+            }
+
+            if (!PasswordValidator.Validate(input.Password, out var errors))
+            {
+                // errors listesini UI'ye gönder veya birleştirip tek satırda göster
+                Console.WriteLine(string.Join(" ", errors));
+                return ServiceResponse<UserDTO>.FromError(new ErrorMessage(HttpStatusCode.Conflict, string.Join(" ", errors), ErrorCodes.BadRequest));
+            }
+            if (input.Password != input.Password2)
+            {
+                return ServiceResponse<UserDTO>.FromError(new ErrorMessage(HttpStatusCode.Conflict, "'Password' and 'Confirm Password' must be the same.", ErrorCodes.CompanyUserAlreadyExists));
+
+            }
+
+            Methods methods = new Methods();
+            User.Password = PasswordUtils.HashPassword(input.Password);
+            User.forgotPasswordEmailVerifyCode = User.forgotPasswordEmailVerifyCode + "-";
+            User.passwordChangeDate = DateTime.UtcNow;
+
+            await _repository.UpdateAsync(User);
+
+
             var userDTO = UserDTO.FromObject(User);
             return ServiceResponse<UserDTO>.ForSuccess(userDTO);
         }

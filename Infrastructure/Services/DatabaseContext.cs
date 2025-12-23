@@ -69,6 +69,7 @@ namespace Infrastructure.Services
         public DbSet<ClassRoom> classroom { get; set; }
         public DbSet<UserClassRoom> user_classroom { get; set; }
         public DbSet<School> school { get; set; }
+        public DbSet<Contact> contact { get; set; }
         //public DbSet<Venue> venue { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

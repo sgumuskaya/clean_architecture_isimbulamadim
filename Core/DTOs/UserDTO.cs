@@ -30,6 +30,9 @@ public class UserDTO : ObjectConverter<UserDTO, User>
     public DateTime? emailVerifySendDate { get; set; }
     public DateTime? emailVerifiedDate { get; set; }
     public bool isEmailVerified { get; set; }
+
+    public string forgotPasswordEmailVerifyCode { get; set; }
+    public DateTime? forgotPasswordEmailSendDate { get; set; }
     public override UserDTO CopyFields(User obj)
     {
         UserId = obj.Id;
@@ -46,6 +49,9 @@ public class UserDTO : ObjectConverter<UserDTO, User>
         emailVerifySendDate = obj.emailVerifySendDate;
         emailVerifiedDate = obj.emailVerifiedDate;
         isEmailVerified = obj.isEmailVerified;
+        forgotPasswordEmailVerifyCode = obj.forgotPasswordEmailVerifyCode;
+        forgotPasswordEmailSendDate = obj.forgotPasswordEmailSendDate;
+
         return this;
     }
 }

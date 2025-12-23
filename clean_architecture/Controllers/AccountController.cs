@@ -129,7 +129,8 @@ public class AccountController : BaseController
                     Roles = new List<Role> { user.Role },
                     Language = user.Language,
                     EmailUpdatePermission = user.EmailUpdatePermission,
-                    emailVerifyCode=""
+                    emailVerifyCode="",
+                    forgotPasswordEmailVerifyCode=""
                 };
 
                 var userEntity = await _repository.AddAsync(newUser);
@@ -146,7 +147,8 @@ public class AccountController : BaseController
                     CountyId = user.CountyId,
                     Language = user.Language,
                     EmailUpdatePermission = user.EmailUpdatePermission,
-                    emailVerifyCode = ""
+                    emailVerifyCode = "",
+                    forgotPasswordEmailVerifyCode = ""
                 };
 
                 var userEntity = await _repository.AddAsync(newUser);
@@ -250,5 +252,25 @@ public class AccountController : BaseController
         var userClaims = await ExtractClaims();
         var serviceResponse = await _iUserService.VerifyEmailVerifyCode(emailVerifyCode, userClaims);
         return OkRequestResponse();
+    }
+    [HttpPost]
+    public async Task<ActionResult<RequestResponse>> SendForgotPasswordEmailLink(string email)
+    {
+        var userClaims = await ExtractClaims();
+        var serviceResponse = await _iUserService.SendForgotPasswordEmailLink(null,email, userClaims);
+        return OkRequestResponse();
+    }
+    [HttpGet]
+    public async Task<ActionResult<RequestResponse<UserDTO>>> GetUserByForgotPasswordEmailVerifyCode([FromQuery] string emailVerifyCode)
+    {
+        var serviceResponse = await _iUserService.GetUserByForgotPasswordEmailVerifyCodeAsync(emailVerifyCode);
+        return FromServiceResponse(serviceResponse);
+    }
+    [HttpPost]
+    public async Task<ActionResult<RequestResponse>> ChangePasswordByForgotPasswordLink(ChangePasswordByForgotPasswordDTO input)
+    {
+        var userClaims = await ExtractClaims();
+        var serviceResponse = await _iUserService.ChangePasswordByForgotPasswordLink(input, userClaims);
+        return FromServiceResponse(serviceResponse);
     }
 }

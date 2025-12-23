@@ -463,6 +463,71 @@ namespace Infrastructure.Migrations
                     b.ToTable("classroom");
                 });
 
+            modelBuilder.Entity("Core.Entities.Contact", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("AgeRange")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("ContactStatus")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ContactType")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("CountyId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("EditorNote")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("IpAddress")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CountyId");
+
+                    b.ToTable("contact");
+                });
+
             modelBuilder.Entity("Core.Entities.County", b =>
                 {
                     b.Property<Guid>("Id")
@@ -775,14 +840,27 @@ namespace Infrastructure.Migrations
                     b.Property<bool?>("Deleted")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("Image")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<PostTypeEnum>("PostType")
                         .HasColumnType("post_type_enum");
 
-                    b.Property<DateTime?>("UpdatedAt")
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<Guid?>("UpdatedBy")
                         .HasColumnType("uuid");
+
+                    b.Property<int>("uniqueHit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("viewHit")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -1112,8 +1190,21 @@ namespace Infrastructure.Migrations
                     b.Property<DateTime?>("emailVerifySendDate")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTime?>("forgotPasswordChangeDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("forgotPasswordEmailSendDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("forgotPasswordEmailVerifyCode")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<bool>("isEmailVerified")
                         .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("passwordChangeDate")
+                        .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
 
@@ -1305,6 +1396,15 @@ namespace Infrastructure.Migrations
                     b.Navigation("School");
 
                     b.Navigation("TeacherUser");
+                });
+
+            modelBuilder.Entity("Core.Entities.Contact", b =>
+                {
+                    b.HasOne("Core.Entities.County", "County")
+                        .WithMany()
+                        .HasForeignKey("CountyId");
+
+                    b.Navigation("County");
                 });
 
             modelBuilder.Entity("Core.Entities.County", b =>

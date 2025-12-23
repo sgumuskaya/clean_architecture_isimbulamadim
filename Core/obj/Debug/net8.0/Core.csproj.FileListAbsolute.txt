@@ -30,8 +30,8 @@ D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\Core.G
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\Core.AssemblyInfoInputs.cache
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\Core.AssemblyInfo.cs
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\Core.csproj.CoreCompileInputs.cache
+D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\Core.sourcelink.json
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\Core.dll
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\refint\Core.dll
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\Core.pdb
 D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\ref\Core.dll
-D:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\Core.sourcelink.json

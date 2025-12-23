@@ -1,11 +1,14 @@
 ﻿using Core.BaseInterfaces;
 using Core.Commands;
+using Core.DTOs;
+
 
 //using Core.Commands.NotificationCommands;
 using Core.Entities;
 //using Core.Entities.DSEP;
 using Core.Errors;
 using Core.Queries.AccountQueries;
+using Core.Responses;
 using Core.Specifications;
 using MediatR;
 using System;
@@ -36,8 +39,10 @@ namespace Infrastructure.CommandHandlers.PostCommandHandlers
             var user = await Mediator.Send(new TryGetAccountByEmailQuery(request.User.Email));
 
             Post PostTmp = new Post();
-            //var userEmail = User.Claims.ToList().Where(x => x.Type == ClaimTypes.NameIdentifier).Select(x => x.Value).FirstOrDefault();
-            //var user = await Mediator.Send(new TryGetAccountByEmailQuery(userEmail));
+            if (String.IsNullOrEmpty(request.input.PostTitle))
+            {
+                    throw new MissingFieldException($"Title is missing!");
+            }
 
             var newPostId = new Guid();
             if (!request.input.PostId.HasValue)
@@ -45,6 +50,7 @@ namespace Infrastructure.CommandHandlers.PostCommandHandlers
                 var newPostInput = new Post
                 {
                     PostType = request.input.PostType,
+                    Image= request.input.Image,
                     CreatedAt = DateTime.UtcNow,
                     CreatedBy = user.Id,
                     Deleted = false,

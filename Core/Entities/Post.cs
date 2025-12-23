@@ -13,9 +13,13 @@ namespace Core.Entities
     {
         public PostTypeEnum PostType { get; set; }
         public List<PostTranslation> Translations { get; set; }
+        public string Image { get; set; }
+        public int uniqueHit { get; set; }
+        public int viewHit { get; set; }
         public Guid? CreatedBy { get; set; }
-        public DateTime? UpdatedAt { get; set; }
+        //public DateTime? UpdatedAt { get; set; }
         public Guid? UpdatedBy { get; set; }
+        public StatusEnum Status { get; set; }
 
         public bool? Deleted { get; set; }
     }

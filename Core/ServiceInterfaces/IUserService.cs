@@ -18,5 +18,8 @@ public interface IUserService
     Task<ServiceResponse<UserDTO>> UpdateUserDetail(UpdateUserDTO input, UserClaims? user = null);
     Task<ServiceResponse> SendEmailVerifyCode(string emailVerifyCodeInput, UserClaims? user = null);
     Task<ServiceResponse> VerifyEmailVerifyCode(string emailVerifyCodeInput, UserClaims? user = null);
+    Task<ServiceResponse> SendForgotPasswordEmailLink(string emailVerifyCodeInput,string email, UserClaims? user = null);
+    Task<ServiceResponse<UserDTO>> GetUserByForgotPasswordEmailVerifyCodeAsync(string EmailVerifyCode, UserClaims? user = null);
+    Task<ServiceResponse> ChangePasswordByForgotPasswordLink(ChangePasswordByForgotPasswordDTO input, UserClaims? user = null);
 }
 

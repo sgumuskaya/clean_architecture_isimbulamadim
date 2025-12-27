@@ -177,7 +177,7 @@ namespace Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<Guid>("BookTemplateId")
+                    b.Property<Guid?>("BookTemplateId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("BookTitle")
@@ -194,7 +194,7 @@ namespace Infrastructure.Migrations
                     b.Property<int?>("BookVersionType")
                         .HasColumnType("integer");
 
-                    b.Property<Guid>("ClassRoomId")
+                    b.Property<Guid?>("ClassRoomId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedAt")
@@ -207,11 +207,9 @@ namespace Infrastructure.Migrations
                         .HasColumnType("boolean");
 
                     b.Property<string>("Guid")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("IpAddress")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<bool>("IsFree")

@@ -18,10 +18,10 @@ namespace Core.DTOs
         public string AuthorName { get; set; }
         public string BookTitle { get; set; }
         public string BookDesc { get; set; }
-        public string BookTitlePosition { get; set; }
-        public string AuthorNamePosition { get; set; }
-        public string Guid { get; set; }
+        //public string BookTitlePosition { get; set; }
+        //public string AuthorNamePosition { get; set; }
+        //public string Guid { get; set; }
         public StatusEnum Status { get; set; }
-        public string IpAddress { get; set; }
+        public string? IpAddress { get; set; }
     }
 }

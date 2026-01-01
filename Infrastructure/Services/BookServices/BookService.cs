@@ -110,5 +110,96 @@ public class BookService : IBookService
         return ServiceResponse.ForSuccess();
     }
 
+    public async Task<ServiceResponse<BookPageDTO>> UpdateBookPageTemplate(UpdateBookPageTemplateDTO input, UserClaims userInput = null)
+    {
+        Methods methods = new Methods();
+        var user = await _repository.GetByIdAsync(new GetUserByEmailSpec(userInput.Email));
 
+        if (!user.Roles.Contains(Role.Admin))
+        {
+            //throw new ForbiddenException($"Forbidden!");
+            return ServiceResponse<BookPageDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.Forbidden,
+                    $"Forbidden!"));
+        }
+
+     
+        var BookPageEntity = await _repository.GetByIdAsync(new GetBookPageByIdSpec(input.Id));
+        if (BookPageEntity == null
+            || BookPageEntity.Id == Guid.Empty)
+        {
+
+            return ServiceResponse<BookPageDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
+                    $"Not Found!"));
+        }
+        BookPageEntity.TextContentPosition = input.TextContentPosition;
+        BookPageEntity.Image = input.Image;
+        BookPageEntity.Status = input.Status;
+        BookPageEntity.UpdatedBy = user.Id;
+        BookPageEntity.UpdatedAt = DateTime.UtcNow;
+
+        await _repository.UpdateAsync(BookPageEntity);
+        var bookPageDTO = BookPageDTO.FromObject(BookPageEntity);
+
+        return ServiceResponse<BookPageDTO>.ForSuccess(bookPageDTO);
+    }
+    public async Task<ServiceResponse<BookPageDTO>> GetBookPageByIdAsync(Guid id, UserClaims? user = null)
+    {
+        BookPageDTO bookPageDTO = new BookPageDTO();
+        try
+        {
+
+
+            var BookPage = await _repository.GetByIdAsync(new GetBookPageByIdSpec(id));
+            if (BookPage == null)
+            {
+                return ServiceResponse<BookPageDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
+                    $"Book Page with ID {id} does not exist!"));
+            }
+
+            bookPageDTO = BookPageDTO.FromObject(BookPage);
+
+
+
+
+        }
+        catch (Exception ex)
+        {
+
+        }
+
+        return ServiceResponse<BookPageDTO>.ForSuccess(bookPageDTO);
+    }
+    public async Task<ServiceResponse<BookDetailDTO>> UpdateBookTemplate(UpdateBookDTO input, UserClaims userInput = null)
+    {
+        Methods methods = new Methods();
+        var user = await _repository.GetByIdAsync(new GetUserByEmailSpec(userInput.Email));
+
+        if (!user.Roles.Contains(Role.Admin))
+        {
+            //throw new ForbiddenException($"Forbidden!");
+            return ServiceResponse<BookDetailDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.Forbidden,
+                    $"Forbidden!"));
+        }
+
+
+        var BookEntity = await _repository.GetByIdAsync(new GetBookByIdSpec(input.Id));
+        if (BookEntity == null
+            || BookEntity.Id == Guid.Empty)
+        {
+
+            return ServiceResponse<BookDetailDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
+                    $"Not Found!"));
+        }
+        BookEntity.BookTitle = input.BookTitle;
+        BookEntity.BookDesc = input.BookDesc;
+        BookEntity.AuthorName = input.AuthorName;
+        BookEntity.Status = input.Status;
+        BookEntity.UpdatedBy = user.Id;
+        BookEntity.UpdatedAt = DateTime.UtcNow;
+
+        await _repository.UpdateAsync(BookEntity);
+        var bookDTO = BookDetailDTO.FromObject(BookEntity);
+
+        return ServiceResponse<BookDetailDTO>.ForSuccess(bookDTO);
+    }
 }

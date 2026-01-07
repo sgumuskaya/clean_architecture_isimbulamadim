@@ -124,6 +124,13 @@ namespace Backend.Controllers
             var response = await _iBookService.UpdateBookPageTemplate(input, await ExtractClaims());
             return response;
         }
+        [Authorize]
+        [HttpPost]
+        public async Task<ServiceResponse> UpdateBookCoverPageTemplate(UpdateBookCoverPageTemplateDTO input)
+        {
+            var response = await _iBookService.UpdateBookCoverPageTemplate(input, await ExtractClaims());
+            return response;
+        }
         [HttpGet("{id:guid}")]
         public async Task<ActionResult<RequestResponse<BookPageDTO>>> GetBookPageById(Guid id)
         {

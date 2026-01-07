@@ -17,6 +17,7 @@ public interface IBookService
     Task<ServiceResponse<BookDetailDTO>> GetByIdAsync(Guid id, UserClaims? user = null);
     Task<ServiceResponse> SeedCountiesAsync();
     Task<ServiceResponse<BookPageDTO>> UpdateBookPageTemplate(UpdateBookPageTemplateDTO input, UserClaims? user = null);
+    Task<ServiceResponse<BookDTO>> UpdateBookCoverPageTemplate(UpdateBookCoverPageTemplateDTO input, UserClaims? user = null);
     Task<ServiceResponse<BookPageDTO>> GetBookPageByIdAsync(Guid id, UserClaims? user = null);
     Task<ServiceResponse<BookDetailDTO>> UpdateBookTemplate(UpdateBookDTO input, UserClaims? user = null);
 }

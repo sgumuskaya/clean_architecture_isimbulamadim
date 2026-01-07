@@ -22,6 +22,9 @@ namespace Core.DTOs
         public string IpAddress { get; set; }
         public BookTypeEnum BookType { get; set; }
         public string AuthorName { get; set; }
+
+        public string BookTitlePosition { get; set; }
+        public string AuthorNamePosition { get; set; }
         public StatusEnum Status { get; set; }
         public DateTime CreatedAt {  get; set; }
         public DateTime UpdatedAt { get; set; }
@@ -34,6 +37,8 @@ namespace Core.DTOs
             Guid = obj.Guid;
             BookType = obj.BookType;
             AuthorName = obj.AuthorName;
+            BookTitlePosition = obj.BookTitlePosition;
+            AuthorNamePosition = obj.AuthorNamePosition;
             Status = obj.Status;
             Pages=obj.Pages;
             CreatedAt= obj.CreatedAt;

@@ -132,6 +132,7 @@ public class BookService : IBookService
                     $"Not Found!"));
         }
         BookPageEntity.TextContentPosition = input.TextContentPosition;
+        BookPageEntity.PageNumber = input.PageNumber;   
         BookPageEntity.Image = input.Image;
         BookPageEntity.Status = input.Status;
         BookPageEntity.UpdatedBy = user.Id;

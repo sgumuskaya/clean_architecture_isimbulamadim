@@ -1,4 +1,5 @@
-﻿using ClosedXML.Excel;
+﻿using Azure.Core;
+using ClosedXML.Excel;
 using Core.Authorization;
 using Core.BaseEntities;
 using Core.BaseInterfaces;
@@ -12,21 +13,24 @@ using Core.Specifications;
 using Core.Specifications.AccountSpecifications;
 using Core.Specifications.DSEPSpecifications;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.Metrics;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace Infrastructure.Services.BookServices;
 public class BookService : IBookService
 {
     private readonly IRepository _repository;
-
-    public BookService(IRepository repository)
+    private readonly IConfiguration _configuration;
+    public BookService(IRepository repository, IConfiguration configuration)
     {
         _repository = repository;
+        _configuration = configuration;
     }
     public async Task<ServiceResponse<PagedResponse<CountyDTO>>> GetAllCountiesAsync(CountyQueryParams queryParams)
     {
@@ -67,7 +71,7 @@ public class BookService : IBookService
     }
     public async Task<ServiceResponse> SeedCountiesAsync()
     {
-        var workbook = new XLWorkbook("c:\\kidory\\counties.xlsx");
+        var workbook = new XLWorkbook("c:\\temp\\counties.xlsx");
         // İlk sayfayı al
         var worksheet = workbook.Worksheets.Worksheet(1);
 
@@ -110,7 +114,7 @@ public class BookService : IBookService
         return ServiceResponse.ForSuccess();
     }
 
-    public async Task<ServiceResponse<BookPageDTO>> UpdateBookPageTemplate(UpdateBookPageTemplateDTO input, UserClaims userInput = null)
+    public async Task<ServiceResponse<BookPageDTO>> UpdateBookPageTemplate(UpdateBookPageTemplateDTO input, IConfiguration _config, UserClaims userInput = null)
     {
         Methods methods = new Methods();
         var user = await _repository.GetByIdAsync(new GetUserByEmailSpec(userInput.Email));
@@ -131,10 +135,59 @@ public class BookService : IBookService
             return ServiceResponse<BookPageDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
                     $"Not Found!"));
         }
+        try
+        {
+            if (input.Image != null
+                && input.Image.ToLower().StartsWith("data:"))
+            {
+                var match = Regex.Match(input.Image, @"data:image/(?<type>.+?);base64,(?<data>.+)");
+                if (match.Success)
+                {
+
+                    var extension = match.Groups["type"].Value; // 'jpeg', 'png' vb.
+                    var base64Data = match.Groups["data"].Value; // Saf base64 verisi
+                                                                 // 3. Base64 string'i byte dizisine çevir
+                    byte[] imageBytes = Convert.FromBase64String(base64Data);
+
+                    // 4. Benzersiz bir dosya adı oluştur (GUID kullanımı en iyisidir)
+                    string fileName = $"{Guid.NewGuid()}.{extension}";
+
+
+                    var web_site_path = _config.GetValue<string>("web_site_path");
+                    var images_path = _config.GetValue<string>("images_path");
+
+                    // 5. Kayıt yolunu belirle (wwwroot/uploads klasörü)
+                    // Klasör yoksa oluşturmayı unutma!
+                    string uploadsFolder = Path.Combine(web_site_path + images_path + "templates", BookPageEntity.BookId.ToString());
+                    if (!Directory.Exists(uploadsFolder))
+                    {
+                        Directory.CreateDirectory(uploadsFolder);
+                    }
+                    string filePath = Path.Combine(uploadsFolder, fileName);
+
+                    // 6. Dosyayı diske yaz
+                    System.IO.File.WriteAllBytes(filePath, imageBytes);
+
+                    input.Image = images_path + "templates/"+ BookPageEntity.BookId.ToString()+"/" + fileName;
+                }
+                else
+                {
+
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+
+        }
         BookPageEntity.TextContentPosition = input.TextContentPosition;
         BookPageEntity.PageNumber = input.PageNumber;   
         BookPageEntity.Image = input.Image;
         BookPageEntity.Status = input.Status;
+        if (input.Status == StatusEnum.Deleted)
+        {
+            BookPageEntity.Deleted = true;
+        }
         BookPageEntity.UpdatedBy = user.Id;
         BookPageEntity.UpdatedAt = DateTime.UtcNow;
 
@@ -143,9 +196,91 @@ public class BookService : IBookService
 
         return ServiceResponse<BookPageDTO>.ForSuccess(bookPageDTO);
     }
+    public async Task<ServiceResponse<BookPageDTO>> InsertBookPageTemplate(InsertBookPageTemplateDTO input, IConfiguration _config, UserClaims userInput = null)
+    {
+        Methods methods = new Methods();
+        var user = await _repository.GetByIdAsync(new GetUserByEmailSpec(userInput.Email));
+
+        if (!user.Roles.Contains(Role.Admin))
+        {
+            //throw new ForbiddenException($"Forbidden!");
+            return ServiceResponse<BookPageDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.Forbidden,
+                    $"Forbidden!"));
+        }
 
 
-    public async Task<ServiceResponse<BookDTO>> UpdateBookCoverPageTemplate(UpdateBookCoverPageTemplateDTO input, UserClaims userInput = null)
+        var BookEntity = await _repository.GetByIdAsync(new GetBookByIdSpec(input.BookId));
+        if (BookEntity == null
+            || BookEntity.Id == Guid.Empty)
+        {
+
+            return ServiceResponse<BookPageDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
+                    $"Not Found!"));
+        }
+        try
+        {
+            if (input.Image != null
+                && input.Image.ToLower().StartsWith("data:"))
+            {
+                var match = Regex.Match(input.Image, @"data:image/(?<type>.+?);base64,(?<data>.+)");
+                if (match.Success)
+                {
+
+                    var extension = match.Groups["type"].Value; // 'jpeg', 'png' vb.
+                    var base64Data = match.Groups["data"].Value; // Saf base64 verisi
+                                                                 // 3. Base64 string'i byte dizisine çevir
+                    byte[] imageBytes = Convert.FromBase64String(base64Data);
+
+                    // 4. Benzersiz bir dosya adı oluştur (GUID kullanımı en iyisidir)
+                    string fileName = $"{Guid.NewGuid()}.{extension}";
+
+
+                    var web_site_path = _config.GetValue<string>("web_site_path");
+                    var images_path = _config.GetValue<string>("images_path");
+
+                    // 5. Kayıt yolunu belirle (wwwroot/uploads klasörü)
+                    // Klasör yoksa oluşturmayı unutma!
+                    string uploadsFolder = Path.Combine(web_site_path + images_path + "templates", input.BookId.ToString());
+                    if (!Directory.Exists(uploadsFolder))
+                    {
+                        Directory.CreateDirectory(uploadsFolder);
+                    }
+                    string filePath = Path.Combine(uploadsFolder, fileName);
+
+                    // 6. Dosyayı diske yaz
+                    System.IO.File.WriteAllBytes(filePath, imageBytes);
+
+                    input.Image = images_path + "templates/" + input.BookId.ToString() + "/" + fileName;
+                }
+                else
+                {
+
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+
+        }
+
+        BookPage NewBookPage = new BookPage();
+
+        NewBookPage.BookId = input.BookId;
+        NewBookPage.TextContentPosition = input.TextContentPosition;
+        NewBookPage.PageNumber = input.PageNumber;
+        NewBookPage.Image = input.Image;
+        NewBookPage.Status = StatusEnum.Active;
+        NewBookPage.TextContent = "";
+        NewBookPage.IpAddress = "";
+        NewBookPage.Deleted = false;
+
+        await _repository.AddAsync(NewBookPage);
+        var bookPageDTO = BookPageDTO.FromObject(NewBookPage);
+
+        return ServiceResponse<BookPageDTO>.ForSuccess(bookPageDTO);
+    }
+
+    public async Task<ServiceResponse<BookDTO>> UpdateBookCoverPageTemplate(UpdateBookCoverPageTemplateDTO input, IConfiguration _config, UserClaims userInput = null)
     {
         Methods methods = new Methods();
         var user = await _repository.GetByIdAsync(new GetUserByEmailSpec(userInput.Email));
@@ -166,6 +301,56 @@ public class BookService : IBookService
             return ServiceResponse<BookDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
                     $"Not Found!"));
         }
+
+
+
+        try
+        {
+            if (input.Image != null
+                && input.Image.ToLower().StartsWith("data:"))
+            {
+                var match = Regex.Match(input.Image, @"data:image/(?<type>.+?);base64,(?<data>.+)");
+                if (match.Success)
+                {
+
+                    var extension = match.Groups["type"].Value; // 'jpeg', 'png' vb.
+                    var base64Data = match.Groups["data"].Value; // Saf base64 verisi
+                                                                 // 3. Base64 string'i byte dizisine çevir
+                    byte[] imageBytes = Convert.FromBase64String(base64Data);
+
+                    // 4. Benzersiz bir dosya adı oluştur (GUID kullanımı en iyisidir)
+                    string fileName = $"{Guid.NewGuid()}.{extension}";
+
+
+                    var web_site_path = _config.GetValue<string>("web_site_path");
+                    var images_path = _config.GetValue<string>("images_path");
+
+                    // 5. Kayıt yolunu belirle (wwwroot/uploads klasörü)
+                    // Klasör yoksa oluşturmayı unutma!
+                    string uploadsFolder = Path.Combine(web_site_path + images_path + "templates", BookEntity.Id.ToString());
+                    if (!Directory.Exists(uploadsFolder))
+                    {
+                        Directory.CreateDirectory(uploadsFolder);
+                    }
+                    string filePath = Path.Combine(uploadsFolder, fileName);
+
+                    // 6. Dosyayı diske yaz
+                    System.IO.File.WriteAllBytes(filePath, imageBytes);
+
+                    input.Image = images_path + "templates/" + BookEntity.Id.ToString() + "/" + fileName;
+                }
+                else
+                {
+
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+
+        }
+
+
         BookEntity.AuthorNamePosition = input.AuthorNamePosition;
         BookEntity.BookTitlePosition = input.BookTitlePosition;
         BookEntity.Guid = input.Image;
@@ -230,6 +415,15 @@ public class BookService : IBookService
         BookEntity.BookDesc = input.BookDesc;
         BookEntity.AuthorName = input.AuthorName;
         BookEntity.Status = input.Status;
+
+        if (input.Status == StatusEnum.Deleted)
+        {
+            BookEntity.Deleted = true;
+        }
+        else
+        {
+            BookEntity.Deleted = false;
+        }
         BookEntity.UpdatedBy = user.Id;
         BookEntity.UpdatedAt = DateTime.UtcNow;
 
@@ -237,5 +431,38 @@ public class BookService : IBookService
         var bookDTO = BookDetailDTO.FromObject(BookEntity);
 
         return ServiceResponse<BookDetailDTO>.ForSuccess(bookDTO);
+    }
+
+    public async Task<ServiceResponse<BookDTO>> InsertBookTemplate(AddBookDTO input, IConfiguration _config, UserClaims userInput = null)
+    {
+        Methods methods = new Methods();
+        var user = await _repository.GetByIdAsync(new GetUserByEmailSpec(userInput.Email));
+
+        if (!user.Roles.Contains(Role.Admin))
+        {
+            //throw new ForbiddenException($"Forbidden!");
+            return ServiceResponse<BookDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.Forbidden,
+                    $"Forbidden!"));
+        }
+
+
+        
+
+        Book NewBook = new Book();
+
+        NewBook.AuthorName = input.AuthorName;
+        NewBook.BookTitle = input.BookTitle;
+        NewBook.BookDesc = input.BookDesc;
+        NewBook.BookType = input.BookType;
+        NewBook.BookVersionType = input.BookVersionType;
+        
+        NewBook.Status = input.Status;
+        NewBook.IpAddress = "";
+        NewBook.Deleted = false;
+
+        await _repository.AddAsync(NewBook);
+        var bookDTO = BookDTO.FromObject(NewBook);
+
+        return ServiceResponse<BookDTO>.ForSuccess(bookDTO);
     }
 }

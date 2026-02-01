@@ -21,9 +21,11 @@ namespace Backend.Controllers
     {
         //private readonly IRepository _repository;
         private readonly IBookService _iBookService;
-        public BookController(IMediator mediator, IBookService iBookService) : base(mediator)
+        private readonly IConfiguration _configuration;
+        public BookController(IMediator mediator, IBookService iBookService, IConfiguration configuration) : base(mediator)
         {
             _iBookService = iBookService;
+            _configuration = configuration;
         }
         //public BookController(IMediator mediator, IRepository repository) : base(mediator)
         //{
@@ -31,21 +33,10 @@ namespace Backend.Controllers
         //}
         [Authorize]
         [HttpPost]
-        public async Task<ActionResult<RequestResponse>> AddBook([FromBody] AddBookDTO input)
+        public async Task<ServiceResponse> InsertBookTemplate(AddBookDTO input)
         {
-            try
-            {
-                await Mediator.Send(new AddBookCommand(await ExtractClaims(), input));
-            }
-            catch (NotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
-            catch (ForbiddenException)
-            {
-                return ErrorMessageResult(new ErrorMessage(HttpStatusCode.Forbidden, "En error occured.", ErrorCodes.BadRequest));
-            }
-            return OkRequestResponse();
+            var response = await _iBookService.InsertBookTemplate(input, _configuration, await ExtractClaims());
+            return response;
         }
         [Authorize]
         [HttpPost]
@@ -121,14 +112,21 @@ namespace Backend.Controllers
         [HttpPost]
         public async Task<ServiceResponse> UpdateBookPageTemplate(UpdateBookPageTemplateDTO input)
         {
-            var response = await _iBookService.UpdateBookPageTemplate(input, await ExtractClaims());
+            var response = await _iBookService.UpdateBookPageTemplate(input, _configuration, await ExtractClaims());
+            return response;
+        }
+        [Authorize]
+        [HttpPost]
+        public async Task<ServiceResponse> InsertBookPageTemplate(InsertBookPageTemplateDTO input)
+        {
+            var response = await _iBookService.InsertBookPageTemplate(input, _configuration, await ExtractClaims());
             return response;
         }
         [Authorize]
         [HttpPost]
         public async Task<ServiceResponse> UpdateBookCoverPageTemplate(UpdateBookCoverPageTemplateDTO input)
         {
-            var response = await _iBookService.UpdateBookCoverPageTemplate(input, await ExtractClaims());
+            var response = await _iBookService.UpdateBookCoverPageTemplate(input, _configuration, await ExtractClaims());
             return response;
         }
         [HttpGet("{id:guid}")]

@@ -15,6 +15,7 @@ namespace Core.DTOs
     {
         public Guid Id { get; set; }
         public List<BookPage> Pages { get; set; }
+        public List<Asset> Assets { get; set; } 
         public string BookTitle { get; set; }
         public string BookDesc { get; set; }
         public string Guid { get; set; }
@@ -41,6 +42,7 @@ namespace Core.DTOs
             AuthorNamePosition = obj.AuthorNamePosition;
             Status = obj.Status;
             Pages=obj.Pages;
+            Assets = obj.Assets;
             CreatedAt= obj.CreatedAt;
             UpdatedAt = obj.UpdatedAt;
             return this;

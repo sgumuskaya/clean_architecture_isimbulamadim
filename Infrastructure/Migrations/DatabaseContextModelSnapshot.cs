@@ -156,6 +156,8 @@ namespace Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("BookId");
+
                     b.ToTable("asset");
                 });
 
@@ -170,7 +172,6 @@ namespace Infrastructure.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("AuthorNamePosition")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("BookDesc")
@@ -185,7 +186,6 @@ namespace Infrastructure.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("BookTitlePosition")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<int>("BookType")
@@ -238,22 +238,11 @@ namespace Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<string>("AssetGuid")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<int>("AssetId")
+                        .HasColumnType("integer");
 
-                    b.Property<string>("AssetTitle")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<Guid>("BookId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("CategoryId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("ClassRoomId")
-                        .HasColumnType("uuid");
+                    b.Property<int>("BookPageId")
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -264,15 +253,28 @@ namespace Infrastructure.Migrations
                     b.Property<bool>("Deleted")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("IpAddress")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<Guid?>("UpdatedBy")
                         .HasColumnType("uuid");
+
+                    b.Property<double>("height")
+                        .HasColumnType("double precision");
+
+                    b.Property<string>("leftPosition")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("rotate")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("topPosition")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<double>("width")
+                        .HasColumnType("double precision");
 
                     b.HasKey("Id");
 
@@ -1346,6 +1348,17 @@ namespace Infrastructure.Migrations
                     b.Navigation("Artist");
                 });
 
+            modelBuilder.Entity("Core.Entities.Asset", b =>
+                {
+                    b.HasOne("Core.Entities.Book", "Book")
+                        .WithMany("Assets")
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+                });
+
             modelBuilder.Entity("Core.Entities.BookPage", b =>
                 {
                     b.HasOne("Core.Entities.Book", "Book")
@@ -1612,6 +1625,8 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Core.Entities.Book", b =>
                 {
+                    b.Navigation("Assets");
+
                     b.Navigation("Pages");
                 });
 

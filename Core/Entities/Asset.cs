@@ -13,6 +13,7 @@ namespace Core.Entities
     {
         public string AssetTitle { get; set; }
         public Guid BookId { get; set; }
+        public Book Book { get; set; }
         public string AssetGuid {  get; set; }
         public Guid CategoryId { get; set; }
         public string IpAddress { get; set; }

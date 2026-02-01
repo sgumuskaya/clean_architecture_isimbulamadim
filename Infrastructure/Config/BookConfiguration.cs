@@ -17,6 +17,9 @@ namespace Infrastructure.Config
             builder.HasMany(e => e.Pages)
             .WithOne(ne => ne.Book)
             .HasForeignKey(e => e.BookId);
+            builder.HasMany(e => e.Assets)
+            .WithOne(ne => ne.Book)
+            .HasForeignKey(e => e.BookId);
         }
     }
 }

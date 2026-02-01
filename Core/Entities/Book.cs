@@ -15,13 +15,14 @@ namespace Core.Entities
         public BookTypeEnum BookType { get; set; }
         public BookVersionTypeEnum? BookVersionType { get; set; }
         public List<BookPage> Pages { get; set; }
+        public List<Asset> Assets { get; set; }
         public Guid? BookTemplateId { get; set; }
         public Guid? ProjectId { get; set; }
         public string BookTitle { get; set; }
         public string BookDesc { get; set; }
         public string AuthorName {  get; set; }
-        public string BookTitlePosition {  get; set; }
-        public string AuthorNamePosition {  get; set; }
+        public string? BookTitlePosition {  get; set; }
+        public string? AuthorNamePosition {  get; set; }
         public string? Guid {  get; set; }
         public string? IpAddress { get; set; }
         public Guid? ClassRoomId { get; set; }

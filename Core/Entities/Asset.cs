@@ -16,6 +16,8 @@ namespace Core.Entities
         public Book Book { get; set; }
         public string AssetGuid {  get; set; }
         public Guid CategoryId { get; set; }
+        public Category Category { get; set; }
+        public int Ordering { get; set; }   
         public string IpAddress { get; set; }
         public Guid ClassRoomId { get; set; }
         public Guid CreatedBy { get; set; }

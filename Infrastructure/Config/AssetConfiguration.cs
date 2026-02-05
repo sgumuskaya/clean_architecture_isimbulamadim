@@ -14,7 +14,13 @@ namespace Infrastructure.Config
         public void Configure(EntityTypeBuilder<Asset> builder)
         {
             builder.HasKey(s => s.Id);
-          
+            builder.HasOne(e => e.Category)
+         .WithMany()
+         .HasForeignKey(e => e.CategoryId);
+            builder.HasOne(e => e.Book)
+         .WithMany()
+         .HasForeignKey(e => e.BookId);
+
         }
     }
 }

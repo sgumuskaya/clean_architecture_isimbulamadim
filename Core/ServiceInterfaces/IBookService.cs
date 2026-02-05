@@ -23,4 +23,8 @@ public interface IBookService
     Task<ServiceResponse<BookDetailDTO>> UpdateBookTemplate(UpdateBookDTO input, UserClaims? user = null);
     Task<ServiceResponse<BookPageDTO>> InsertBookPageTemplate(InsertBookPageTemplateDTO input, IConfiguration _config, UserClaims? user = null);
     Task<ServiceResponse<BookDTO>> InsertBookTemplate(AddBookDTO input, IConfiguration _config, UserClaims? user = null);
+    Task<ServiceResponse<AssetDTO>> AddAsset(AddAssetDTO input, IConfiguration _config, UserClaims? user = null);
+    Task<ServiceResponse<AssetDTO>> DeleteAsset(DeleteAssetDTO input, IConfiguration _config, UserClaims? user = null);
+    Task<ServiceResponse<PagedResponse<AssetDTO>>> GetAssetsAsync(AssetQueryParams queryParams);
+    Task<ServiceResponse> UpdateAssets(UpdateAssetsContainerDTO input, IConfiguration _config, UserClaims? user = null);
 }

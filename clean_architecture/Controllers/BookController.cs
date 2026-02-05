@@ -135,5 +135,32 @@ namespace Backend.Controllers
             var serviceResponse = await _iBookService.GetBookPageByIdAsync(id);
             return FromServiceResponse(serviceResponse);
         }
+        [Authorize]
+        [HttpPost]
+        public async Task<ServiceResponse> AddAsset(AddAssetDTO input)
+        {
+            var response = await _iBookService.AddAsset(input, _configuration, await ExtractClaims());
+            return response;
+        }
+        [Authorize]
+        [HttpPost]
+        public async Task<ServiceResponse> DeleteAsset(DeleteAssetDTO input)
+        {
+            var response = await _iBookService.DeleteAsset(input, _configuration, await ExtractClaims());
+            return response;
+        }
+        [HttpGet]
+        public async Task<ActionResult<RequestResponse<PagedResponse<AssetDTO>>>> GetAssets([FromQuery] AssetQueryParams queryparams)
+        {
+            var serviceResponse = await _iBookService.GetAssetsAsync(queryparams);
+            return FromServiceResponse(serviceResponse);
+        }
+        [Authorize]
+        [HttpPost]
+        public async Task<ServiceResponse> UpdateAssets(UpdateAssetsContainerDTO input)
+        {
+            var response = await _iBookService.UpdateAssets(input, _configuration, await ExtractClaims());
+            return response;
+        }
     }
 }

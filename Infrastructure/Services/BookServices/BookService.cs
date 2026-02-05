@@ -465,4 +465,68 @@ public class BookService : IBookService
 
         return ServiceResponse<BookDTO>.ForSuccess(bookDTO);
     }
+    public async Task<ServiceResponse> UpdateAssets(UpdateAssetsContainerDTO input, IConfiguration _config, UserClaims userInput = null)
+    {
+        return ServiceResponse.ForSuccess();
+    }
+    public async Task<ServiceResponse<AssetDTO>> AddAsset(AddAssetDTO input, IConfiguration _config, UserClaims userInput = null)
+    {
+        Methods methods = new Methods();
+        var user = await _repository.GetByIdAsync(new GetUserByEmailSpec(userInput.Email));
+
+        if (!user.Roles.Contains(Role.Admin))
+        {
+            //throw new ForbiddenException($"Forbidden!");
+            return ServiceResponse<AssetDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.Forbidden,
+                    $"Forbidden!"));
+        }
+
+
+        Asset NewAsset = new Asset();
+
+        NewAsset.AssetTitle= input.AssetTitle;
+        NewAsset.BookId = input.BookId;
+        NewAsset.AssetGuid= input.AssetGuid;
+        NewAsset.CategoryId=input.CategoryId;
+        if(input.ClassRoomId!=null)
+            NewAsset.ClassRoomId=(Guid)input.ClassRoomId;
+        NewAsset.Deleted = false;
+        NewAsset.IpAddress = input.IpAddress;
+
+
+        await _repository.AddAsync(NewAsset);
+        var assetDTO = AssetDTO.FromObject(NewAsset);
+
+        return ServiceResponse<AssetDTO>.ForSuccess(assetDTO);
+    }
+    public async Task<ServiceResponse<AssetDTO>> DeleteAsset(DeleteAssetDTO input, IConfiguration _config, UserClaims userInput = null)
+    {
+        Methods methods = new Methods();
+        var user = await _repository.GetByIdAsync(new GetUserByEmailSpec(userInput.Email));
+
+        if (!user.Roles.Contains(Role.Admin))
+        {
+            //throw new ForbiddenException($"Forbidden!");
+            return ServiceResponse<AssetDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.Forbidden,
+                    $"Forbidden!"));
+        }
+
+        var AssetEntity = await _repository.GetByIdAsync(new GetAssetByIdSpec(input.Id));
+        if (AssetEntity == null) { 
+            return ServiceResponse<AssetDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
+                    $"Not Found!"));
+        }
+        AssetEntity.Deleted= true;
+        await _repository.UpdateAsync(AssetEntity);
+
+
+        var assetDTO = AssetDTO.FromObject(AssetEntity);
+
+        return ServiceResponse<AssetDTO>.ForSuccess(assetDTO);
+    }
+    public async Task<ServiceResponse<PagedResponse<AssetDTO>>> GetAssetsAsync(AssetQueryParams queryParams)
+    {
+        var Assets = await _repository.PageAsync(queryParams, new GetAssetSpec(queryParams));
+        return ServiceResponse<PagedResponse<AssetDTO>>.ForSuccess(AssetDTO.FromObject(Assets));
+    }
 }

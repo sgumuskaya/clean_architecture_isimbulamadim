@@ -14,8 +14,6 @@ using Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Infrastructure.Options;
 using Core.ServiceInterfaces;
-using Infrastructure.Services.SchoolServices;
-using Infrastructure.Services.BookServices;
 using Infrastructure.Services.PostServices;
 using Infrastructure.Services.IContactServices;
 
@@ -68,11 +66,13 @@ public class Startup
         //services.AddSingleton<IConverter>(new SynchronizedConverter(new PdfTools()));
         //services.AddScoped<IDocxGenerator, DocxGenerator>();
 
-        services.AddScoped<ISchoolService, SchoolService>();
-        services.AddScoped<IBookService, BookService>();
+
         services.AddScoped<IUserService, UserService>();
         services.AddScoped<IPostService, PostService>();
         services.AddScoped<IContactService, ContactService>();
+        services.AddScoped<INameService, NameService>();
+        services.AddScoped<ICommentService, CommentService>();
+        services.AddScoped<IPollService, PollService>();
         var securityScheme = new OpenApiSecurityScheme
         {
             BearerFormat = "JWT",

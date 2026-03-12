@@ -85,6 +85,34 @@ namespace Core.Entities
             response.Close();
             return html;//return content html
         }
+        public string GenerateUrl(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return "";
+
+            // 1. Küçük harfe çevir (Kültür bağımsız)
+            text = text.ToLowerInvariant();
+
+            // 2. Türkçe karakter dönüşümü
+            text = text.Replace('ç', 'c')
+                       .Replace('ğ', 'g')
+                       .Replace('ı', 'i')
+                       .Replace('ö', 'o')
+                       .Replace('ş', 's')
+                       .Replace('ü', 'u');
+
+            // 3. Alfanümerik olmayan (harf ve sayı dışındaki) tüm karakterleri boşlukla değiştir
+            // Bu adım; ?, !, @, #, $, %, ^, *, (, ), +, . gibi tüm karakterleri temizler
+            text = Regex.Replace(text, @"[^a-z0-9\s-]", "");
+
+            // 4. Birden fazla boşluğu tek bir boşluğa indir ve boşlukları tireye çevir
+            text = Regex.Replace(text, @"\s+", "-").Trim();
+
+            // 5. Birden fazla tire oluşmuşsa (yan yana) bunları teke indir
+            text = Regex.Replace(text, @"-+", "-");
+
+            // 6. Başta veya sonda tire kaldıysa temizle
+            return text.Trim('-');
+        }
         public string convertTurkishToEnglishCharacters(string turkishWord, int maxSize)
         {
             if (maxSize == 0)

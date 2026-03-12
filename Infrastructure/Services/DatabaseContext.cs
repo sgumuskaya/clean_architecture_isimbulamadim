@@ -27,15 +27,15 @@ namespace Infrastructure.Services
 
             NpgsqlConnection.GlobalTypeMapper
             .MapEnum<Role>()
-            .MapEnum<CompanyStateEnum>()
             .MapEnum<PreferredLanguageEnum>()
             .MapEnum<NotificationType>()
-            .MapEnum<ProfessionalTitleEnum>()
             .MapEnum<EmailPriority>()
             .MapEnum<EmailSendStatus>()
             .MapEnum<LanguageEnum>()
             .MapEnum<CategoryTypeEnum>()
              .MapEnum<PostTypeEnum>()
+              .MapEnum<VoteTypeEnum>()
+               .MapEnum<GenderEnum>()
             //.MapEnum<StatementType>()
             //.MapEnum<DSEPLearningModuleLevel>()
             // .MapEnum<DSEPLearningModuleTargetAudiance>()
@@ -46,30 +46,26 @@ namespace Infrastructure.Services
                 Database.Migrate();
             }
         }
+
         public DbSet<User> user { get; set; }
-        public DbSet<Event> events { get; set; }
-        public DbSet<EventTranslation> event_translation { get; set; }
-        public DbSet<Venue> venue { get; set; }
-        public DbSet<VenueTranslation> venue_translation { get; set; }
+      
         public DbSet<County> county { get; set; }
         public DbSet<CountyTranslation> county_translation { get; set; }
         public DbSet<Category> category { get; set; }
         public DbSet<CategoryTranslation> category_translation { get; set; }
-        public DbSet<Artist> artist { get; set; }
-        public DbSet<ArtistTranslation> artist_translation { get; set; }
-        public DbSet<Sponsor> sponsor { get; set; }
-        public DbSet<SponsorTranslation> sponsor_translation { get; set; }
-        public DbSet<EventSponsor> event_sponsor { get; set; }
+       
         public DbSet<Post> post { get; set; }
         public DbSet<PostTranslation> post_translation { get; set; }
-        public DbSet<Book> book { get; set; }
-        public DbSet<BookPage> book_page { get; set; }
-        public DbSet<Asset> asset { get; set; }
-        public DbSet<BookAsset> book_asset { get; set; }
-        public DbSet<ClassRoom> classroom { get; set; }
-        public DbSet<UserClassRoom> user_classroom { get; set; }
-        public DbSet<School> school { get; set; }
+        
         public DbSet<Contact> contact { get; set; }
+        public DbSet<Name> name { get; set; }
+        public DbSet<NameComment> name_comment { get; set; }
+        public DbSet<NameVote> name_vote { get; set; }
+        public DbSet<FamousPerson> famous_person { get; set; }
+        public DbSet<Comment> comment { get; set; }
+        public DbSet<Poll> poll { get; set; }
+        public DbSet<PollOption> poll_option { get; set; }
+        public DbSet<Vote> vote { get; set; }
         //public DbSet<Venue> venue { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -77,19 +73,19 @@ namespace Infrastructure.Services
             base.OnModelCreating(modelBuilder);
             modelBuilder.HasPostgresExtension("unaccent")
                 .HasPostgresEnum<Role>()
-                .HasPostgresEnum<CompanyStateEnum>()
+
                 .HasPostgresEnum<PreferredLanguageEnum>()
                 .HasPostgresEnum<NotificationType>()
-                .HasPostgresEnum<ProfessionalTitleEnum>()
+
                 .HasPostgresEnum<EmailPriority>()
                 .HasPostgresEnum<EmailSendStatus>()
                 .HasPostgresEnum<LanguageEnum>()
                 .HasPostgresEnum<CategoryTypeEnum>()
                 .HasPostgresEnum<PostTypeEnum>()
-                .HasPostgresEnum<BookTypeEnum>()
-                .HasPostgresEnum<BookVersionTypeEnum>()
-                .HasPostgresEnum<SchoolTypeEnum>()
+
                 .HasPostgresEnum<StatusEnum>()
+                 .HasPostgresEnum<VoteTypeEnum>()
+                  .HasPostgresEnum<GenderEnum>()
                 //.HasPostgresEnum<StatementType>()
                 //.HasPostgresEnum<DSEPLearningModuleLevel>()
                 //.HasPostgresEnum<DSEPLearningModuleTargetAudiance>()
@@ -104,12 +100,7 @@ namespace Infrastructure.Services
                         .HasConversion(v => string.Join(";", v.Select(x => x.ToString())),
                             v => v.Split(';', StringSplitOptions.RemoveEmptyEntries).Select(x => (Role)Enum.Parse(typeof(Role), x, true)).ToList());
                 });
-                modelBuilder.Entity<Company>(e =>
-                {
-                    e.Property(i => i.AreasOfInterest)
-                        .HasConversion(v => string.Join(";", v),
-                            v => v.Split(';', StringSplitOptions.RemoveEmptyEntries).ToList());
-                });
+              
                 //modelBuilder.Entity<DSEPLearningModule>(e =>
                 //{
                 //    e.Property(u => u.Levels)

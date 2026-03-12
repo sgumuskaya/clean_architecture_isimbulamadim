@@ -24,9 +24,4 @@
     <ProjectReference Include="..\Core\Core.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="CommandHandlers\ClassRoomHandlers\" />
-    <Folder Include="QueryHandlers\SchoolQueryHandlers\" />
-  </ItemGroup>
-
 </Project>

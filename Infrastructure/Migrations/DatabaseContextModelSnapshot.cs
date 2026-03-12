@@ -24,326 +24,19 @@ namespace Infrastructure.Migrations
                 .HasAnnotation("ProductVersion", "8.0.7")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
-            NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "book_type_enum", new[] { "template", "user_book" });
-            NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "book_version_type_enum", new[] { "gallery_version", "standard_version" });
-            NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "category_type_enum", new[] { "event", "venue" });
-            NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "company_state_enum", new[] { "unverified", "pending_admin_verification", "admin_approved", "admin_rejected", "active", "suspended" });
+            NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "category_type_enum", new[] { "event", "venue", "asset" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "email_priority", new[] { "low", "normal", "high" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "email_send_status", new[] { "pending", "sent", "error" });
+            NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "gender_enum", new[] { "male", "female" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "language_enum", new[] { "tr", "en" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "notification_type", new[] { "none" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "post_type_enum", new[] { "post", "banner", "slider" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "preferred_language_enum", new[] { "tr", "en" });
-            NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "professional_title_enum", new[] { "not_applicable", "teaching_assistant", "lecturer", "associated_professor", "professor" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "role", new[] { "admin", "user", "teacher", "student", "personal", "school_principal" });
-            NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "school_type_enum", new[] { "private_school", "public_school" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "status_enum", new[] { "active", "draft", "waiting_approval", "deleted" });
+            NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "vote_type_enum", new[] { "like", "dislike" });
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "unaccent");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
-
-            modelBuilder.Entity("Core.Entities.Artist", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<int>("ArtistType")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("CreatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool?>("Deleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Photo")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("artist");
-                });
-
-            modelBuilder.Entity("Core.Entities.ArtistTranslation", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("ArtistId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("CreatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool?>("Deleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<LanguageEnum>("LanguageCode")
-                        .HasColumnType("language_enum");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ArtistId");
-
-                    b.ToTable("artist_translation");
-                });
-
-            modelBuilder.Entity("Core.Entities.Asset", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("AssetGuid")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("AssetTitle")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<Guid>("BookId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("CategoryId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("ClassRoomId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid>("CreatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool>("Deleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("IpAddress")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("Ordering")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("BookId");
-
-                    b.HasIndex("CategoryId");
-
-                    b.ToTable("asset");
-                });
-
-            modelBuilder.Entity("Core.Entities.Book", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("AuthorName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("AuthorNamePosition")
-                        .HasColumnType("text");
-
-                    b.Property<string>("BookDesc")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<Guid?>("BookTemplateId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("BookTitle")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("BookTitlePosition")
-                        .HasColumnType("text");
-
-                    b.Property<int>("BookType")
-                        .HasColumnType("integer");
-
-                    b.Property<int?>("BookVersionType")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("ClassRoomId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid>("CreatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool>("Deleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Guid")
-                        .HasColumnType("text");
-
-                    b.Property<string>("IpAddress")
-                        .HasColumnType("text");
-
-                    b.Property<bool>("IsFree")
-                        .HasColumnType("boolean");
-
-                    b.Property<Guid?>("ProjectId")
-                        .HasColumnType("uuid");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("book");
-                });
-
-            modelBuilder.Entity("Core.Entities.BookAsset", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<int>("AssetId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("BookPageId")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid>("CreatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool>("Deleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<double>("height")
-                        .HasColumnType("double precision");
-
-                    b.Property<string>("leftPosition")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("rotate")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("topPosition")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<double>("width")
-                        .HasColumnType("double precision");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("book_asset");
-                });
-
-            modelBuilder.Entity("Core.Entities.BookPage", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("BookId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("CreatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool?>("Deleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Image")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("IpAddress")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("PageNumber")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("PageParentId")
-                        .HasColumnType("uuid");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("TextContent")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("TextContentPosition")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("BookId");
-
-                    b.ToTable("book_page");
-                });
 
             modelBuilder.Entity("Core.Entities.Category", b =>
                 {
@@ -417,13 +110,29 @@ namespace Infrastructure.Migrations
                     b.ToTable("category_translation");
                 });
 
-            modelBuilder.Entity("Core.Entities.ClassRoom", b =>
+            modelBuilder.Entity("Core.Entities.Comment", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<string>("BranchCode")
+                    b.Property<string>("AuthorEmail")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("AuthorName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("AuthorPhone")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CommentTitle")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Content")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -433,25 +142,11 @@ namespace Infrastructure.Migrations
                     b.Property<Guid>("CreatedBy")
                         .HasColumnType("uuid");
 
-                    b.Property<bool>("Deleted")
-                        .HasColumnType("boolean");
+                    b.Property<Guid>("NameId")
+                        .HasColumnType("uuid");
 
-                    b.Property<string>("InviteCode")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("IpAddress")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("MaxStudentCount")
+                    b.Property<int>("Status")
                         .HasColumnType("integer");
-
-                    b.Property<Guid>("SchoolId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("TeacherUserId")
-                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -459,13 +154,16 @@ namespace Infrastructure.Migrations
                     b.Property<Guid?>("UpdatedBy")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("SchoolId");
+                    b.HasIndex("NameId");
 
-                    b.HasIndex("TeacherUserId");
+                    b.HasIndex("UserId");
 
-                    b.ToTable("classroom");
+                    b.ToTable("comment");
                 });
 
             modelBuilder.Entity("Core.Entities.Contact", b =>
@@ -605,48 +303,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("county_translation");
                 });
 
-            modelBuilder.Entity("Core.Entities.Event", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("ArtistId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("CategoryId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("CreatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool?>("Deleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("VenueId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ArtistId");
-
-                    b.HasIndex("CategoryId");
-
-                    b.HasIndex("VenueId");
-
-                    b.ToTable("events");
-                });
-
-            modelBuilder.Entity("Core.Entities.EventSponsor", b =>
+            modelBuilder.Entity("Core.Entities.FamousPerson", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -655,21 +312,27 @@ namespace Infrastructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<Guid?>("CreatedBy")
+                    b.Property<Guid>("CreatedBy")
                         .HasColumnType("uuid");
 
-                    b.Property<bool?>("Deleted")
-                        .HasColumnType("boolean");
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
 
-                    b.Property<Guid>("EventId")
+                    b.Property<string>("Image")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("NameId")
                         .HasColumnType("uuid");
 
-                    b.Property<int>("EventSponsorshipType")
+                    b.Property<string>("PersonName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Status")
                         .HasColumnType("integer");
 
-                    b.Property<Guid>("SponsorId")
-                        .HasColumnType("uuid");
-
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -678,14 +341,134 @@ namespace Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("EventId");
+                    b.HasIndex("NameId");
 
-                    b.HasIndex("SponsorId");
-
-                    b.ToTable("event_sponsor");
+                    b.ToTable("famous_person");
                 });
 
-            modelBuilder.Entity("Core.Entities.EventTranslation", b =>
+            modelBuilder.Entity("Core.Entities.Name", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("CommentCount")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("DislikeCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("FavoriteCount")
+                        .HasColumnType("integer");
+
+                    b.Property<List<GenderEnum>>("Genders")
+                        .IsRequired()
+                        .HasColumnType("gender_enum[]");
+
+                    b.Property<List<string>>("Keywords")
+                        .IsRequired()
+                        .HasColumnType("text[]");
+
+                    b.Property<int>("LikeCount")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("NameDesc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("NameTitle")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int[]>("Origins")
+                        .IsRequired()
+                        .HasColumnType("integer[]");
+
+                    b.Property<string>("ShortDesc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("UniqueViewCount")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("ViewCount")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("name");
+                });
+
+            modelBuilder.Entity("Core.Entities.NameComment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("CommentText")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("IpAddress")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("NameId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("VisitorEmail")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("VisitorName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NameId");
+
+                    b.ToTable("name_comment");
+                });
+
+            modelBuilder.Entity("Core.Entities.NameVote", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -694,45 +477,43 @@ namespace Infrastructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("EventDesc")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<Guid>("EventId")
+                    b.Property<Guid>("CreatedBy")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid?>("EventId1")
+                    b.Property<string>("IpAddress")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("NameId")
                         .HasColumnType("uuid");
-
-                    b.Property<string>("EventName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("EventPolicies")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("EventShortDesc")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("HowToGetThere")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<LanguageEnum>("LanguageCode")
-                        .HasColumnType("language_enum");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("VisitorKey")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<VoteTypeEnum>("VoteType")
+                        .HasColumnType("vote_type_enum");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("EventId");
+                    b.HasIndex("NameId", "UserId")
+                        .IsUnique()
+                        .HasFilter("\"UserId\" IS NOT NULL");
 
-                    b.HasIndex("EventId1");
+                    b.HasIndex("NameId", "VisitorKey")
+                        .IsUnique()
+                        .HasFilter("\"VisitorKey\" IS NOT NULL");
 
-                    b.ToTable("event_translation");
+                    b.ToTable("name_vote");
                 });
 
             modelBuilder.Entity("Core.Entities.Newsletter.EmailRecipient", b =>
@@ -828,6 +609,90 @@ namespace Infrastructure.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("PasswordAction");
+                });
+
+            modelBuilder.Entity("Core.Entities.Poll", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("QuestionContent")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("QuestionTitle")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("poll");
+                });
+
+            modelBuilder.Entity("Core.Entities.PollOption", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("NameId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("PollId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NameId");
+
+                    b.HasIndex("PollId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("poll_option");
                 });
 
             modelBuilder.Entity("Core.Entities.Post", b =>
@@ -999,140 +864,6 @@ namespace Infrastructure.Migrations
                     b.ToTable("RefreshToken");
                 });
 
-            modelBuilder.Entity("Core.Entities.School", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("CountyId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid>("CreatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool>("Deleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("IpAddress")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Logo")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("MaxStudentCount")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("SchoolName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<Guid?>("SchoolPrincipalId")
-                        .HasColumnType("uuid");
-
-                    b.Property<int>("SchoolType")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("school");
-                });
-
-            modelBuilder.Entity("Core.Entities.Sponsor", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid?>("CountyId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("CreatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool?>("Deleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<int>("SponsorType")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CountyId");
-
-                    b.ToTable("sponsor");
-                });
-
-            modelBuilder.Entity("Core.Entities.SponsorTranslation", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("CreatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool?>("Deleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<LanguageEnum>("LanguageCode")
-                        .HasColumnType("language_enum");
-
-                    b.Property<string>("Logo")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("SponsorDesc")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<Guid>("SponsorId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("SponsorName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("SponsorShortDesc")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("SponsorId");
-
-                    b.ToTable("sponsor_translation");
-                });
-
             modelBuilder.Entity("Core.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1221,13 +952,10 @@ namespace Infrastructure.Migrations
                     b.ToTable("user");
                 });
 
-            modelBuilder.Entity("Core.Entities.UserClassRoom", b =>
+            modelBuilder.Entity("Core.Entities.Vote", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("ClassRoomId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedAt")
@@ -1236,8 +964,15 @@ namespace Infrastructure.Migrations
                     b.Property<Guid>("CreatedBy")
                         .HasColumnType("uuid");
 
-                    b.Property<bool>("Deleted")
-                        .HasColumnType("boolean");
+                    b.Property<string>("IpAddress")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("PollOptionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -1245,142 +980,16 @@ namespace Infrastructure.Migrations
                     b.Property<Guid?>("UpdatedBy")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("UserId")
+                    b.Property<Guid?>("UserId")
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
 
-                    b.ToTable("user_classroom");
-                });
+                    b.HasIndex("PollOptionId");
 
-            modelBuilder.Entity("Core.Entities.Venue", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                    b.HasIndex("UserId");
 
-                    b.Property<Guid?>("CountyId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("CreatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool?>("Deleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Lat")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Long")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("MapUrl")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CountyId");
-
-                    b.ToTable("venue");
-                });
-
-            modelBuilder.Entity("Core.Entities.VenueTranslation", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("CreatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool?>("Deleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<LanguageEnum>("LanguageCode")
-                        .HasColumnType("language_enum");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("VenueDesc")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<Guid>("VenueId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("VenueName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("VenueShortDesc")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("VenueId");
-
-                    b.ToTable("venue_translation");
-                });
-
-            modelBuilder.Entity("Core.Entities.ArtistTranslation", b =>
-                {
-                    b.HasOne("Core.Entities.Artist", "Artist")
-                        .WithMany("Translations")
-                        .HasForeignKey("ArtistId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Artist");
-                });
-
-            modelBuilder.Entity("Core.Entities.Asset", b =>
-                {
-                    b.HasOne("Core.Entities.Book", "Book")
-                        .WithMany("Assets")
-                        .HasForeignKey("BookId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Core.Entities.Category", "Category")
-                        .WithMany()
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Book");
-
-                    b.Navigation("Category");
-                });
-
-            modelBuilder.Entity("Core.Entities.BookPage", b =>
-                {
-                    b.HasOne("Core.Entities.Book", "Book")
-                        .WithMany("Pages")
-                        .HasForeignKey("BookId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Book");
+                    b.ToTable("vote");
                 });
 
             modelBuilder.Entity("Core.Entities.Category", b =>
@@ -1403,23 +1012,21 @@ namespace Infrastructure.Migrations
                     b.Navigation("Category");
                 });
 
-            modelBuilder.Entity("Core.Entities.ClassRoom", b =>
+            modelBuilder.Entity("Core.Entities.Comment", b =>
                 {
-                    b.HasOne("Core.Entities.School", "School")
-                        .WithMany("ClassRooms")
-                        .HasForeignKey("SchoolId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Core.Entities.User", "TeacherUser")
+                    b.HasOne("Core.Entities.Name", "Name")
                         .WithMany()
-                        .HasForeignKey("TeacherUserId")
+                        .HasForeignKey("NameId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("School");
+                    b.HasOne("Core.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
 
-                    b.Navigation("TeacherUser");
+                    b.Navigation("Name");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Core.Entities.Contact", b =>
@@ -1451,65 +1058,37 @@ namespace Infrastructure.Migrations
                     b.Navigation("County");
                 });
 
-            modelBuilder.Entity("Core.Entities.Event", b =>
+            modelBuilder.Entity("Core.Entities.FamousPerson", b =>
                 {
-                    b.HasOne("Core.Entities.Artist", "Artist")
-                        .WithMany()
-                        .HasForeignKey("ArtistId")
+                    b.HasOne("Core.Entities.Name", "Name")
+                        .WithMany("FamousPersons")
+                        .HasForeignKey("NameId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Core.Entities.Category", "Category")
-                        .WithMany()
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Core.Entities.Venue", "Venue")
-                        .WithMany()
-                        .HasForeignKey("VenueId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Artist");
-
-                    b.Navigation("Category");
-
-                    b.Navigation("Venue");
+                    b.Navigation("Name");
                 });
 
-            modelBuilder.Entity("Core.Entities.EventSponsor", b =>
+            modelBuilder.Entity("Core.Entities.NameComment", b =>
                 {
-                    b.HasOne("Core.Entities.Event", "Event")
-                        .WithMany()
-                        .HasForeignKey("EventId")
+                    b.HasOne("Core.Entities.Name", "Name")
+                        .WithMany("Comments")
+                        .HasForeignKey("NameId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Core.Entities.Sponsor", "Sponsor")
-                        .WithMany()
-                        .HasForeignKey("SponsorId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Event");
-
-                    b.Navigation("Sponsor");
+                    b.Navigation("Name");
                 });
 
-            modelBuilder.Entity("Core.Entities.EventTranslation", b =>
+            modelBuilder.Entity("Core.Entities.NameVote", b =>
                 {
-                    b.HasOne("Core.Entities.Event", "Event")
-                        .WithMany()
-                        .HasForeignKey("EventId")
+                    b.HasOne("Core.Entities.Name", "Name")
+                        .WithMany("Votes")
+                        .HasForeignKey("NameId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Core.Entities.Event", null)
-                        .WithMany("Translations")
-                        .HasForeignKey("EventId1");
-
-                    b.Navigation("Event");
+                    b.Navigation("Name");
                 });
 
             modelBuilder.Entity("Core.Entities.Newsletter.EmailRecipient", b =>
@@ -1551,6 +1130,38 @@ namespace Infrastructure.Migrations
                     b.Navigation("CompanyUser");
                 });
 
+            modelBuilder.Entity("Core.Entities.Poll", b =>
+                {
+                    b.HasOne("Core.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Core.Entities.PollOption", b =>
+                {
+                    b.HasOne("Core.Entities.Name", "Name")
+                        .WithMany()
+                        .HasForeignKey("NameId");
+
+                    b.HasOne("Core.Entities.Poll", "Poll")
+                        .WithMany("PollOptions")
+                        .HasForeignKey("PollId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Core.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("Name");
+
+                    b.Navigation("Poll");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Core.Entities.PostTranslation", b =>
                 {
                     b.HasOne("Core.Entities.Post", "Post")
@@ -1582,26 +1193,6 @@ namespace Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Core.Entities.Sponsor", b =>
-                {
-                    b.HasOne("Core.Entities.County", "County")
-                        .WithMany()
-                        .HasForeignKey("CountyId");
-
-                    b.Navigation("County");
-                });
-
-            modelBuilder.Entity("Core.Entities.SponsorTranslation", b =>
-                {
-                    b.HasOne("Core.Entities.Sponsor", "Sponsor")
-                        .WithMany("Translations")
-                        .HasForeignKey("SponsorId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Sponsor");
-                });
-
             modelBuilder.Entity("Core.Entities.User", b =>
                 {
                     b.HasOne("Core.Entities.County", "County")
@@ -1611,36 +1202,21 @@ namespace Infrastructure.Migrations
                     b.Navigation("County");
                 });
 
-            modelBuilder.Entity("Core.Entities.Venue", b =>
+            modelBuilder.Entity("Core.Entities.Vote", b =>
                 {
-                    b.HasOne("Core.Entities.County", "County")
-                        .WithMany()
-                        .HasForeignKey("CountyId");
-
-                    b.Navigation("County");
-                });
-
-            modelBuilder.Entity("Core.Entities.VenueTranslation", b =>
-                {
-                    b.HasOne("Core.Entities.Venue", "Venue")
-                        .WithMany()
-                        .HasForeignKey("VenueId")
+                    b.HasOne("Core.Entities.PollOption", "PollOption")
+                        .WithMany("Votes")
+                        .HasForeignKey("PollOptionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Venue");
-                });
+                    b.HasOne("Core.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
 
-            modelBuilder.Entity("Core.Entities.Artist", b =>
-                {
-                    b.Navigation("Translations");
-                });
+                    b.Navigation("PollOption");
 
-            modelBuilder.Entity("Core.Entities.Book", b =>
-                {
-                    b.Navigation("Assets");
-
-                    b.Navigation("Pages");
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Core.Entities.Category", b =>
@@ -1653,9 +1229,13 @@ namespace Infrastructure.Migrations
                     b.Navigation("Translations");
                 });
 
-            modelBuilder.Entity("Core.Entities.Event", b =>
+            modelBuilder.Entity("Core.Entities.Name", b =>
                 {
-                    b.Navigation("Translations");
+                    b.Navigation("Comments");
+
+                    b.Navigation("FamousPersons");
+
+                    b.Navigation("Votes");
                 });
 
             modelBuilder.Entity("Core.Entities.Newsletter.NewsletterEmail", b =>
@@ -1663,17 +1243,17 @@ namespace Infrastructure.Migrations
                     b.Navigation("Recipients");
                 });
 
+            modelBuilder.Entity("Core.Entities.Poll", b =>
+                {
+                    b.Navigation("PollOptions");
+                });
+
+            modelBuilder.Entity("Core.Entities.PollOption", b =>
+                {
+                    b.Navigation("Votes");
+                });
+
             modelBuilder.Entity("Core.Entities.Post", b =>
-                {
-                    b.Navigation("Translations");
-                });
-
-            modelBuilder.Entity("Core.Entities.School", b =>
-                {
-                    b.Navigation("ClassRooms");
-                });
-
-            modelBuilder.Entity("Core.Entities.Sponsor", b =>
                 {
                     b.Navigation("Translations");
                 });

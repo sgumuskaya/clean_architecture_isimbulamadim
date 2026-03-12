@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "kh50NSaSn1Y=",
+  "dgSpecHash": "fLp9fpdhyUM=",
   "success": true,
-  "projectFilePath": "C:\\inetpub\\wwwroot\\kidory\\clean_architecture_kidory\\Infrastructure\\Infrastructure.csproj",
+  "projectFilePath": "C:\\inetpub\\wwwroot\\isimbulamadim\\clean_architecture_isimbulamadim\\Infrastructure\\Infrastructure.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Dell\\.nuget\\packages\\ardalis.efcore.extensions\\6.0.0\\ardalis.efcore.extensions.6.0.0.nupkg.sha512",
     "C:\\Users\\Dell\\.nuget\\packages\\ardalis.specification\\8.0.0\\ardalis.specification.8.0.0.nupkg.sha512",
@@ -168,9 +168,9 @@
       "code": "NU1701",
       "level": "Warning",
       "message": "Package 'ExcelLibrary 1.2011.7.31' was restored using '.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1' instead of the project target framework 'net8.0'. This package may not be fully compatible with your project.",
-      "projectPath": "C:\\inetpub\\wwwroot\\kidory\\clean_architecture_kidory\\Infrastructure\\Infrastructure.csproj",
+      "projectPath": "C:\\inetpub\\wwwroot\\isimbulamadim\\clean_architecture_isimbulamadim\\Infrastructure\\Infrastructure.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\inetpub\\wwwroot\\kidory\\clean_architecture_kidory\\Infrastructure\\Infrastructure.csproj",
+      "filePath": "C:\\inetpub\\wwwroot\\isimbulamadim\\clean_architecture_isimbulamadim\\Infrastructure\\Infrastructure.csproj",
       "libraryId": "ExcelLibrary",
       "targetGraphs": [
         "net8.0"

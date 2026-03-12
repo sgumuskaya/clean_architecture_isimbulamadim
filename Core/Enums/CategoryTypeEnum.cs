@@ -6,5 +6,6 @@ namespace Core.Enums;
 public enum CategoryTypeEnum
 {
     Event,
-    Venue
+    Venue,
+    Asset
 }

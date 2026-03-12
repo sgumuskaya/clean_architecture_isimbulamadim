@@ -48,3 +48,16 @@ C:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\bin\Debug\net8.0\Core.d
 C:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\bin\Debug\net8.0\Core.pdb
 C:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\Core.csproj.AssemblyReference.cache
 C:\inetpub\wwwroot\kidory\clean_architecture_kidory\Core\obj\Debug\net8.0\ref\Core.dll
+C:\inetpub\wwwroot\isimbulamadim\clean_architecture_isimbulamadim\Core\bin\Debug\net8.0\Core.deps.json
+C:\inetpub\wwwroot\isimbulamadim\clean_architecture_isimbulamadim\Core\bin\Debug\net8.0\Core.dll
+C:\inetpub\wwwroot\isimbulamadim\clean_architecture_isimbulamadim\Core\bin\Debug\net8.0\Core.pdb
+C:\inetpub\wwwroot\isimbulamadim\clean_architecture_isimbulamadim\Core\obj\Debug\net8.0\Core.csproj.AssemblyReference.cache
+C:\inetpub\wwwroot\isimbulamadim\clean_architecture_isimbulamadim\Core\obj\Debug\net8.0\Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\inetpub\wwwroot\isimbulamadim\clean_architecture_isimbulamadim\Core\obj\Debug\net8.0\Core.AssemblyInfoInputs.cache
+C:\inetpub\wwwroot\isimbulamadim\clean_architecture_isimbulamadim\Core\obj\Debug\net8.0\Core.AssemblyInfo.cs
+C:\inetpub\wwwroot\isimbulamadim\clean_architecture_isimbulamadim\Core\obj\Debug\net8.0\Core.csproj.CoreCompileInputs.cache
+C:\inetpub\wwwroot\isimbulamadim\clean_architecture_isimbulamadim\Core\obj\Debug\net8.0\Core.sourcelink.json
+C:\inetpub\wwwroot\isimbulamadim\clean_architecture_isimbulamadim\Core\obj\Debug\net8.0\Core.dll
+C:\inetpub\wwwroot\isimbulamadim\clean_architecture_isimbulamadim\Core\obj\Debug\net8.0\refint\Core.dll
+C:\inetpub\wwwroot\isimbulamadim\clean_architecture_isimbulamadim\Core\obj\Debug\net8.0\Core.pdb
+C:\inetpub\wwwroot\isimbulamadim\clean_architecture_isimbulamadim\Core\obj\Debug\net8.0\ref\Core.dll

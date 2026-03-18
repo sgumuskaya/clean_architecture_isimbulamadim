@@ -17,9 +17,9 @@ namespace Infrastructure.Config
             builder.HasOne(e => e.User)
                 .WithMany()
                 .HasForeignKey(e => e.UserId);
-            builder.HasMany(e => e.Votes)
-                .WithOne(ne => ne.PollOption)
-                .HasForeignKey(ne => ne.PollOptionId);
+            //builder.HasMany(e => e.Votes)
+            //    .WithOne(ne => ne.PollOption)
+            //    .HasForeignKey(ne => ne.PollOptionId);
 
             builder.HasOne(e => e.Name)
                 .WithMany()

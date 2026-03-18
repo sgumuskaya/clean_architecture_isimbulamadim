@@ -193,4 +193,78 @@ public class PollService : IPollService
 
         return ServiceResponse<PollDTO>.ForSuccess(famousPersonDTO);
     }
+    public async Task<ServiceResponse> AddPollVote(AddPollVoteDTO input, UserClaims userInput = null)
+    {
+        Methods methods = new Methods();
+        var user = await _repository.GetByIdAsync(new GetUserByEmailSpec(userInput.Email));
+        Guid UserId = user != null ? user.Id : Guid.Empty;
+        //if (user == null)
+        //{
+        //    return ServiceResponse<PollDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
+        //            $"Bu işlem için yetkiniz yok! Lütfen tekrar giriş yapınız."));
+        //}
+        if (user == null || !user.Roles.Contains(Role.Admin))
+        {
+            input.Status = StatusEnum.WaitingApproval;
+        }
+
+        
+        if (input.Selections == null || input.Selections.Count < 1)
+        {
+            return ServiceResponse<PollDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
+                     $"Lütfen en az 1 seçenek işaretleyiniz!"));
+        }
+        List<VoteSelection> selections = new List<VoteSelection>();
+        foreach(var selection in input.Selections)
+        {
+            var pollOption = await _repository.GetByIdAsync<PollOption>(selection);
+            if (pollOption == null)
+            {
+                return ServiceResponse<PollDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
+                     $"Seçenek bulunamadı!"));
+            }
+
+            var VoteSelection = new VoteSelection();
+            VoteSelection.PollOptionId = selection;
+            VoteSelection.Status = StatusEnum.Active;
+            VoteSelection.IpAddress = input.IpAddress;
+            if(user != null)
+            {
+                VoteSelection.UserId = user.Id;
+                VoteSelection.CreatedBy = user.Id;
+            }
+
+            selections.Add(VoteSelection);
+
+            //Update Vote Count
+            pollOption.VoteCount++;
+            await _repository.UpdateAsync(pollOption);
+            //Update Vote Count
+        }
+        var NewPollVoteInput = new Vote
+        {
+            Comment = input.Comment,
+            Selections = selections,
+            PollId = input.PollId,
+            Status = input.Status,
+            IpAddress=input.IpAddress,
+            
+        };
+        if(user != null)
+        {
+            NewPollVoteInput.UserId = user.Id;
+            NewPollVoteInput.CreatedBy = user.Id;
+        }
+        var Vote = await _repository.AddAsync(NewPollVoteInput);
+
+        //Update Poll Total Vote Count
+        var Poll = await _repository.GetByIdAsync(new GetPollDetailSpec(input.PollId));
+        Poll.TotalVoteCount = Poll.PollOptions.Sum(po => po.VoteCount);
+        await _repository.UpdateAsync(Poll);
+        //Update Poll Total Vote Count
+
+
+        var voteDTO = VoteDTO.FromObject(Vote);
+        return ServiceResponse<VoteDTO>.ForSuccess(voteDTO);
+    }
 }

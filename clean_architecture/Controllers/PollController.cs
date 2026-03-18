@@ -57,5 +57,12 @@ namespace Backend.Controllers
             var serviceResponse = await _iPollService.GetPollDetailAsync(id);
             return FromServiceResponse(serviceResponse);
         }
+        [HttpPost]
+        public async Task<ServiceResponse> AddPollVote(AddPollVoteDTO input)
+        {
+            var response = await _iPollService.AddPollVote(input, await ExtractClaims());
+
+            return response;
+        }
     }
 }

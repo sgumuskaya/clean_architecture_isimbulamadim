@@ -18,6 +18,7 @@ namespace Core.DTOs
         public Guid? NameId { get; set; }
         public string NameTitle { get; set; }
         public int VoteCount { get; set; }
+        public double VoteAverage { get; set; }
         //public StatusEnum Status { get; set; }
         public override PollOptionDTO CopyFields(PollOption obj)
         {
@@ -26,6 +27,8 @@ namespace Core.DTOs
             NameId = obj?.NameId;
             NameTitle = obj.Name?.NameTitle;
             VoteCount = obj.VoteCount;
+            VoteAverage = Convert.ToDouble(Convert.ToDouble(obj.VoteCount) / Convert.ToDouble(obj.Poll.TotalVoteCount));
+            VoteAverage = Math.Round(VoteAverage,2);
             //Status = obj.Status;
             return this;
         }

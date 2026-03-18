@@ -66,6 +66,7 @@ namespace Infrastructure.Services
         public DbSet<Poll> poll { get; set; }
         public DbSet<PollOption> poll_option { get; set; }
         public DbSet<Vote> vote { get; set; }
+        public DbSet<VoteSelection> vote_selection { get; set; }
         //public DbSet<Venue> venue { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

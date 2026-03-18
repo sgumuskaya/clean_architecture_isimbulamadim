@@ -18,4 +18,5 @@ public interface IPollService
     Task<ServiceResponse> UpdatePoll(UpdatePollDTO input, UserClaims userInput);
     Task<ServiceResponse<PagedResponse<PollDTO>>> GetPollsAsync(PollQueryParams queryParams);
     Task<ServiceResponse<PollDTO>> GetPollDetailAsync(Guid id, UserClaims? user = null);
+    Task<ServiceResponse> AddPollVote(AddPollVoteDTO input, UserClaims userInput);
 }

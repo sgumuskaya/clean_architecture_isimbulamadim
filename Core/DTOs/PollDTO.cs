@@ -20,6 +20,7 @@ namespace Core.DTOs
         public Guid? UserId { get; set; }
         public UserDTO? User { get; set; }
         public StatusEnum Status { get; set; }
+        public int TotalVoteCount { get; set; }
         public override PollDTO CopyFields(Poll obj)
         {
             Id = obj.Id;
@@ -32,6 +33,7 @@ namespace Core.DTOs
                 User = new UserDTO().CopyFields(obj.User);
             }
             Status = obj.Status;
+            TotalVoteCount = obj.TotalVoteCount;
             return this;
         }
     }

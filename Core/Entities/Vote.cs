@@ -11,8 +11,10 @@ namespace Core.Entities
 {
     public class Vote : BaseEntity, IAggregateRoot
     {
-        public Guid PollOptionId { get; set; }
-        public PollOption PollOption { get; set; }
+        public Guid PollId { get; set; }
+        public Poll Poll { get; set; }
+        public string Comment {  get; set; }
+        public ICollection<VoteSelection> Selections { get; set; } = new List<VoteSelection>();
         public Guid? UserId { get; set; }
         public User? User { get; set; }
         public string IpAddress { get; set; }

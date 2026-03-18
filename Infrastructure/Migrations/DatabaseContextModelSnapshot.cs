@@ -634,6 +634,9 @@ namespace Infrastructure.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("integer");
 
+                    b.Property<int>("TotalVoteCount")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -683,6 +686,9 @@ namespace Infrastructure.Migrations
 
                     b.Property<Guid?>("UserId")
                         .HasColumnType("uuid");
+
+                    b.Property<int>("VoteCount")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -958,6 +964,55 @@ namespace Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<string>("Comment")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("IpAddress")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("PollId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("PollOptionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PollId");
+
+                    b.HasIndex("PollOptionId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("vote");
+                });
+
+            modelBuilder.Entity("Core.Entities.VoteSelection", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -983,13 +1038,18 @@ namespace Infrastructure.Migrations
                     b.Property<Guid?>("UserId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid>("VoteId")
+                        .HasColumnType("uuid");
+
                     b.HasKey("Id");
 
                     b.HasIndex("PollOptionId");
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("vote");
+                    b.HasIndex("VoteId");
+
+                    b.ToTable("vote_selection");
                 });
 
             modelBuilder.Entity("Core.Entities.Category", b =>
@@ -1204,8 +1264,29 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Core.Entities.Vote", b =>
                 {
-                    b.HasOne("Core.Entities.PollOption", "PollOption")
+                    b.HasOne("Core.Entities.Poll", "Poll")
+                        .WithMany()
+                        .HasForeignKey("PollId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Core.Entities.PollOption", null)
                         .WithMany("Votes")
+                        .HasForeignKey("PollOptionId");
+
+                    b.HasOne("Core.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("Poll");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Core.Entities.VoteSelection", b =>
+                {
+                    b.HasOne("Core.Entities.PollOption", "PollOption")
+                        .WithMany()
                         .HasForeignKey("PollOptionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1214,9 +1295,17 @@ namespace Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("UserId");
 
+                    b.HasOne("Core.Entities.Vote", "Vote")
+                        .WithMany("Selections")
+                        .HasForeignKey("VoteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("PollOption");
 
                     b.Navigation("User");
+
+                    b.Navigation("Vote");
                 });
 
             modelBuilder.Entity("Core.Entities.Category", b =>
@@ -1270,6 +1359,11 @@ namespace Infrastructure.Migrations
 
                     b.Navigation("Token")
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Core.Entities.Vote", b =>
+                {
+                    b.Navigation("Selections");
                 });
 #pragma warning restore 612, 618
         }

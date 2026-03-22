@@ -22,7 +22,7 @@ namespace Core.Entities
         public List<GenderEnum> Genders { get; set; }
         public List<OriginEnum> Origins { get; set; }
         public List<string> Keywords { get; set; }  
-        public ICollection<NameComment> Comments { get; set; }
+        public ICollection<Comment> Comments { get; set; }
         public ICollection<FamousPerson> FamousPersons { get; set; }
         public ICollection<NameVote> Votes { get; set; }
         public int ViewCount { get; set; }

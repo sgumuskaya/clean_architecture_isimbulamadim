@@ -70,7 +70,7 @@ namespace Backend.Controllers
         }
         [Authorize]
         [HttpPost]
-        public async Task<ServiceResponse> UpdateName(UpdateNameDTO input)
+        public async Task<ServiceResponse<NameDTO>> UpdateName(UpdateNameDTO input)
         {
             var response = await _iNameService.UpdateName(input, await ExtractClaims());
 

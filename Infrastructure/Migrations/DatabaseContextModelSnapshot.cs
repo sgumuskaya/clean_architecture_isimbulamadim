@@ -27,7 +27,7 @@ namespace Infrastructure.Migrations
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "category_type_enum", new[] { "event", "venue", "asset" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "email_priority", new[] { "low", "normal", "high" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "email_send_status", new[] { "pending", "sent", "error" });
-            NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "gender_enum", new[] { "male", "female" });
+            NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "gender_enum", new[] { "male", "female", "unisex" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "language_enum", new[] { "tr", "en" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "notification_type", new[] { "none" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "post_type_enum", new[] { "post", "banner", "slider" });

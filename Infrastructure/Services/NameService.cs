@@ -115,7 +115,7 @@ public class NameService : INameService
         }
         return ServiceResponse.ForSuccess();
     }
-    public async Task<ServiceResponse> UpdateName(UpdateNameDTO input, UserClaims userInput)
+    public async Task<ServiceResponse<NameDTO>> UpdateName(UpdateNameDTO input, UserClaims userInput)
     {
         var user = await _repository.GetByIdAsync(new GetUserByEmailSpec(userInput.Email));
 
@@ -148,7 +148,8 @@ public class NameService : INameService
             return ServiceResponse<NameDTO>.FromError(new ErrorMessage(System.Net.HttpStatusCode.NotFound,
                     $"İsim bulunamadı!"));
         }
-            return ServiceResponse.ForSuccess();
+        var nameDTO = NameDTO.FromObject(Name);
+        return ServiceResponse<NameDTO>.ForSuccess(nameDTO);
     }
     public async Task<ServiceResponse> AddFamousPerson(AddFamousPersonDTO input, UserClaims userInput = null)
     {

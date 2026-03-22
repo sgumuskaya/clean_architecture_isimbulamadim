@@ -19,7 +19,7 @@ public interface INameService
     Task<ServiceResponse> UpdateViewCounts(UpdateNameViewCountsDTO input);
     Task<ServiceResponse> AddName(AddNameDTO input, UserClaims userInput);
     Task<ServiceResponse<NameDetailDTO>> GetDetailAsync(Guid? id, string url, UserClaims? user = null);
-    Task<ServiceResponse> UpdateName(UpdateNameDTO input, UserClaims userInput);
+    Task<ServiceResponse<NameDTO>> UpdateName(UpdateNameDTO input, UserClaims userInput);
     Task<ServiceResponse> AddFamousPerson(AddFamousPersonDTO input, UserClaims userInput);
     Task<ServiceResponse> UpdateFamousPerson(UpdateFamousPersonDTO input, UserClaims userInput);
     Task<ServiceResponse<PagedResponse<FamousPersonDTO>>> GetFamousPersonsAsync(FamousPersonQueryParams queryParams);

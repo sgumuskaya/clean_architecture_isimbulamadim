@@ -24,13 +24,15 @@ namespace Core.DTOs
         public List<GenderEnum> Genders { get; set; }
         public List<OriginEnum> Origins { get; set; }
         public List<string> Keywords { get; set; }
-        public ICollection<NameComment> Comments { get; set; }
+        public ICollection<CommentDTO> Comments { get; set; }
         public ICollection<FamousPersonDTO> FamousPersons { get; set; }
         //public ICollection<NameVote> Votes { get; set; }
         public StatusEnum Status { get; set; }
         public int ViewCount { get; set; }
         public int UniqueViewCount { get; set; }
         public string Url { get; set; } 
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
         public override NameDetailDTO CopyFields(Name obj)
         {
             Id = obj.Id;
@@ -45,13 +47,15 @@ namespace Core.DTOs
             Origins = obj.Origins;
             Keywords = obj.Keywords;
             Status = obj.Status;
-            Comments = obj.Comments;
+            Comments = CommentDTO.FromObject(obj.Comments)?.ToList();
             FamousPersons = FamousPersonDTO.FromObject(obj.FamousPersons)?.ToList();
             //Votes = obj.Votes;
             Status = obj.Status;
             Url = obj.Url;
             ViewCount = obj.ViewCount;
             UniqueViewCount = obj.UniqueViewCount;
+            CreatedAt = obj.CreatedAt;
+            UpdatedAt = obj.UpdatedAt;
             return this;
         }
     }

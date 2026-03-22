@@ -14,9 +14,9 @@ namespace Infrastructure.Config
         public void Configure(EntityTypeBuilder<NameComment> builder)
         {
             builder.HasKey(s => s.Id);
-            builder.HasOne(e => e.Name)
-             .WithMany(n => n.Comments)
-             .HasForeignKey(e => e.NameId);
+            //builder.HasOne(e => e.Name)
+            // .WithMany(n => n.Comments)
+            // .HasForeignKey(e => e.NameId);
         }
     }
 }
